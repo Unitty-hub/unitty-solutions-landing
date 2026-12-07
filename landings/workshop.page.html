@@ -1332,6 +1332,15 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 /* ---- v20 ---- */
 @media(max-width:759px){.hero-c .h1{font-size:9.6vw}}
 .hero-for{margin:4px 0 -8px;font:600 15px var(--f-body);color:var(--dim);letter-spacing:.02em}
+
+/* ---- v21: one-table schedule ---- */
+.sb-one{padding:8px 20px;height:100%}
+.sb-one li{padding:13px 0}
+.sb-one li.brk-row{margin:6px -20px;padding:13px 20px;background:var(--lime-soft);border-top:1px solid var(--lime-line);border-bottom:1px solid var(--lime-line)}
+.sb-one li.brk-row+li{border-top:0}
+.sb-one li.brk-row b{color:var(--lime)}
+.sched-list{height:100%}
+@media(min-width:960px){.sched-photo{min-height:0;height:100%}.sched-photo picture{position:absolute;inset:0}}
 </style>
 </head>
 <body>
@@ -1400,9 +1409,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     <div class="sched-bar rv"><span>📅 22 დეკემბერი</span><span>⏱ 11:00–16:00</span><span>5 საათი</span></div>
     <div class="sched-grid">
       <div class="sched-list">
-        <div class="sb rv"><div class="sb-h"><span class="meet-n">1</span><h3>თეორია და ანალიზი</h3><span class="sb-t">⏱ 120 წთ</span></div><ol><li><b>გაცნობა და მიზნები</b><small>15 წთ</small></li><li><b>ციფრული ინფრასტრუქტურის რუკა</b><small>45 წთ</small></li><li><b>რა შეიცვალა 2026-ში: AI და ინსტრუმენტები</b><small>45 წთ</small></li><li><b>კითხვა-პასუხი</b><small>15 წთ</small></li></ol></div>
-        <div class="sb brk rv"><span class="ic" aria-hidden="true">☕</span><div><b>შესვენება და ნეთვორქინგი</b><small>13:00 · 45 წუთი</small></div></div>
-        <div class="sb rv"><div class="sb-h"><span class="meet-n">2</span><h3>გეგმის შემუშავება</h3><span class="sb-t">⏱ 135 წთ</span></div><ol><li><b>დეპარტამენტების მიხედვით: რა გავაუმჯობესოთ</b><small>45 წთ</small></li><li><b>ინსტრუმენტების შერჩევა და ბიუჯეტი</b><small>45 წთ</small></li><li><b>Q1–Q2 2027 სამოქმედო გეგმა</b><small>30 წთ</small></li><li><b>შეჯამება და შემდეგი ნაბიჯები</b><small>15 წთ</small></li></ol></div>
+        <div class="sb sb-one rv"><ol><li><b>გაცნობა და მიზნები</b><small>15 წთ</small></li><li><b>ციფრული ინფრასტრუქტურის რუკა</b><small>45 წთ</small></li><li><b>რა შეიცვალა 2026-ში: AI და ინსტრუმენტები</b><small>45 წთ</small></li><li><b>კითხვა-პასუხი</b><small>15 წთ</small></li><li class="brk-row"><b>☕ შესვენება და ნეთვორქინგი</b><small>13:00 · 45 წუთი</small></li><li><b>დეპარტამენტების მიხედვით: რა გავაუმჯობესოთ</b><small>45 წთ</small></li><li><b>ინსტრუმენტების შერჩევა და ბიუჯეტი</b><small>45 წთ</small></li><li><b>Q1–Q2 2027 სამოქმედო გეგმა</b><small>30 წთ</small></li><li><b>შეჯამება და შემდეგი ნაბიჯები</b><small>15 წთ</small></li></ol></div>
       </div>
       <figure class="sched-photo rv"><picture class=""><source type="image/webp" srcset="/workshop/img/ws-room-800.webp 800w, /workshop/img/ws-room-1400.webp 1400w" sizes="(min-width:960px) 520px, 100vw"><img src="/workshop/img/ws-room-800.jpg" srcset="/workshop/img/ws-room-800.jpg 800w, /workshop/img/ws-room-1400.jpg 1400w" sizes="(min-width:960px) 520px, 100vw" alt="Unitty-ს შეხვედრების ოთახი" width="1400" height="933" loading="lazy" decoding="async"></picture><figcaption>Unitty-ს ოფისი, თბილისი</figcaption></figure>
     </div>
