@@ -8,7 +8,7 @@
 <title>ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის | Unitty</title>
 <meta name="description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. 3 საათის განმავლობაში გიზიარებთ უახლეს AI & Tools-ს გუნდის ეფექტურობის გასაზრდელად და კონკურენტული უპირატესობის მოსაპოვებლად. საახალწლო შეთავაზება: 299 ₾ 3,250 ₾-ის ნაცვლად.">
 <meta name="unitty-landing" content="workshop">
-<meta name="unitty-version" content="v6-2026-12-07">
+<meta name="unitty-version" content="v7-2026-12-07">
 <link rel="canonical" href="https://workshop.unitty.io/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -33,7 +33,7 @@
 <link rel="preload" href="/fonts/TBCContracticaCAPS-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/TBCContractica-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/tracking.js?v=v6-2026-12-07" defer></script>
+<script src="/tracking.js?v=v7-2026-12-07" defer></script>
 <style>
 /* self-hosted brand fonts (same files as every Unitty landing) */
 @font-face{font-family:'Unitty Head';font-weight:700 900;font-style:normal;font-display:swap;src:url('/fonts/TBCContracticaCAPS-Black.woff2') format('woff2')}
@@ -1121,6 +1121,26 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 @media(min-width:900px){#blueprint .fd-canvas{padding:22px 24px}}
 @media(max-width:759px){.bpmn-l{display:none}.bpmn-p{display:block}.fd-canvas{padding:14px 8px 12px}}
 .plan-for{display:flex;align-items:center;gap:6px}
+
+/* ---- v7 (2026-12-07) ---- */
+.hero-c{max-width:1180px}
+@media(min-width:760px){
+  .hero-c .h1{font-size:clamp(40px,4.9vw,72px)}
+  .hero-c .h1 .mark{white-space:nowrap}
+  .final .display{font-size:clamp(32px,3.3vw,48px)}
+  .final .display .accent{white-space:nowrap}
+}
+.seats{border-color:rgba(255,159,67,.5);background:rgba(255,159,67,.10)}
+.seats i{background:#FF9F43;animation-name:seatPulseO}
+.seats b{color:#FF9F43}
+@keyframes seatPulseO{0%{box-shadow:0 0 0 0 rgba(255,159,67,.6)}100%{box-shadow:0 0 0 10px rgba(255,159,67,0)}}
+.form .seats{align-self:flex-start}
+.meet-head{align-items:center}
+.meet-head .meet-t{font-family:var(--f-display);font-weight:900;font-stretch:78%;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.meet-dur{margin-left:auto;align-self:flex-start;font:500 14px var(--f-mono);color:var(--dim);padding:6px 10px;border-radius:var(--r-pill);border:1px solid var(--line-2);white-space:nowrap}
+@media(max-width:759px){.hero-c .h1{font-size:6.8vw}.hero-c .h1 .mark{white-space:nowrap}}
+.fmt2 .plan{cursor:pointer}
+.fmt2 .plan:hover{border-color:var(--lime-line)}
 </style>
 </head>
 <body>
@@ -1140,7 +1160,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <span class="ln"><span class="mark">გაციფრულების გეგმას<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="uline" d="M3 14 C 80 4, 200 4, 297 12"/></svg></span></span>
       <span class="ln sub">შენი ბიზნესისთვის</span>
     </h1>
-    <p class="lead" data-hero>3 საათის განმავლობაში გიზიარებთ უახლეს ინსტრუმენტებს გუნდის ეფექტურობის გასაზრდელად და კონკურენტული უპირატესობისთვის.</p>
+    <p class="lead" data-hero>3 საათის განმავლობაში გიზიარებთ უახლეს ინსტრუმენტებს გუნდის ეფექტურობის და კონკურენტული უპირატესობის მოსაპოვებლად.</p>
     <div class="cta-row" data-hero>
       <a href="#lead" class="btn btn-primary btn-xl" data-cta="hero">დაჯავშნე ადგილი <span class="arr" aria-hidden="true">→</span></a>
     </div>
@@ -1184,7 +1204,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <p class="sec-sub">შეხვედრების მიზანია, გაიაზროთ თქვენი მოცემულობა და შეარჩიოთ სწორი ინსტრუმენტები განვითარებისთვის.</p>
     </div>
     <div class="meet rv">
-      <div class="meet-head"><span class="meet-n">1</span><div><b>სად ხართ დღეს და რა შეიცვალა</b><small>1.5 საათი</small></div></div>
+      <div class="meet-head"><span class="meet-n">1</span><h3 class="meet-t">თეორია და ანალიზი</h3><span class="meet-dur">⏱ 1.5 საათი</span></div>
       <ol class="agenda">
         <li><div><b>გაცნობა და მიზნები</b></div></li>
         <li><div><b>ციფრული ინფრასტრუქტურის რუკა</b></div></li>
@@ -1193,7 +1213,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       </ol>
     </div>
     <div class="meet rv">
-      <div class="meet-head"><span class="meet-n">2</span><div><b>2027 წლის გეგმა · პრაქტიკა</b><small>1.5 საათი</small></div></div>
+      <div class="meet-head"><span class="meet-n">2</span><h3 class="meet-t">გეგმის შემუშავება</h3><span class="meet-dur">⏱ 1.5 საათი</span></div>
       <ol class="agenda">
         <li><div><b>პირველი დღის დასკვნები</b></div></li>
         <li><div><b>დეპარტამენტების მიხედვით</b></div></li>
@@ -1212,7 +1232,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     </div>
     <div class="offer rv">
       <div class="offer-price"><s class="tnum">3,250 ₾</s><b class="tnum">299 ₾</b></div>
-      <small>+ დღგ · ონლაინ დასწრება</small>
+      <small>ონლაინ დასწრება</small>
       <p class="seats blink"><i aria-hidden="true"></i>დარჩენილია <b>3 ადგილი</b></p>
     </div>
   </div>
@@ -1228,7 +1248,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <article class="plan pop rv" data-plan="office">
                 <h3 class="plan-name">ოფისში</h3>
         <p class="plan-for">📍 თბილისი, უნივერსიტეტის ქუჩა 17A</p>
-        <div class="price"><div class="pl"><span class="amt tnum">499 ₾</span><span class="side"><span class="once">+ დღგ</span><span class="once"><s>3,250 ₾</s></span></span></div></div>
+        <div class="price"><div class="pl"><span class="amt tnum">499 ₾</span><span class="side"><span class="once"><s>3,250 ₾</s></span></span></div></div>
         <ul class="ticks">
           <li>22 და 23 დეკემბერი, 11:00, 2 × 1.5 საათი</li>
           <li>ექსპერტი გვერდით გიზით გეგმის წერისას</li>
@@ -1240,7 +1260,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <article class="plan rv" data-plan="online">
                 <h3 class="plan-name">ონლაინ</h3>
         <p class="plan-for">💻 Google Meet</p>
-        <div class="price"><div class="pl"><span class="amt tnum">299 ₾</span><span class="side"><span class="once">+ დღგ</span><span class="once"><s>3,250 ₾</s></span></span></div></div>
+        <div class="price"><div class="pl"><span class="amt tnum">299 ₾</span><span class="side"><span class="once"><s>3,250 ₾</s></span></span></div></div>
         <ul class="ticks">
           <li>იგივე 2 შეხვედრა, იგივე პროგრამა</li>
           <li>ერთი გადახდა = ერთი მოწყობილობა, ეკრანთან რამდენიც გინდათ</li>
@@ -1278,13 +1298,13 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
   <div class="wrap final-grid">
     <div class="final-copy rv">
       <h2 class="display" id="leadH">2027 წლის <span class="accent">გაციფრულების გეგმა</span></h2>
-      <ul class="micro"><li>22 და 23 დეკემბერი, 11:00</li><li>ოფისში 499 ₾ ან ონლაინ 299 ₾ + დღგ</li><li>ადგილი ჯავშნდება გადახდის შემდეგ</li><li>ინვოისი კომპანიაზე</li><li>notes.unitty.io-ს 100 წუთი საჩუქრად</li></ul>
+      <ul class="micro"><li>22 და 23 დეკემბერი, 11:00</li><li>ოფისში 499 ₾ ან ონლაინ 299 ₾</li><li>ადგილი ჯავშნდება გადახდის შემდეგ</li><li>ინვოისი კომპანიაზე</li><li>notes.unitty.io-ს 100 წუთი საჩუქრად</li></ul>
       <div class="host"><img src="/banks/media/giorgi-avatar.jpg" alt="გიორგი კორძახია" width="64" height="64" loading="lazy" decoding="async"><div class="host-txt"><small>ვორქშოფს გაუძღვება</small><b>გიორგი კორძახია</b><span>Unitty-ს CEO</span><ul class="host-tags"><li>12+ წელი ციფრულ ტრანსფორმაციაში</li><li>500+ დანერგვა</li></ul></div></div>
     </div>
     <form class="form rv" id="leadForm" novalidate aria-labelledby="formH">
       <div class="fbody" style="display:flex;flex-direction:column;gap:16px">
         <h3 class="h3" id="formH">დაჯავშნე ადგილი</h3>
-        <div class="field" id="fTrack"><label for="track">ვისთვის იძენთ <i>*</i></label><div class="input sel"><select id="track" name="track" required><option value="">აირჩიე</option><option value="Whole company / management">მთელი კომპანია / მენეჯმენტი</option><option value="Department / team">დეპარტამენტი / გუნდი</option><option value="One employee">ერთი თანამშრომელი</option></select></div><span class="err-msg">აირჩიე, ვინ დაესწრება.</span></div>
+        <p class="seats blink"><i aria-hidden="true"></i>დარჩენილია <b>3 ადგილი</b></p><input type="hidden" id="track" name="track" value="">
         <div class="f2">
           <div class="field" id="fName"><label for="name">სახელი და გვარი <i>*</i></label><div class="input"><input id="name" name="name" autocomplete="name" placeholder="სახელი და გვარი" required></div><span class="err-msg">შეიყვანე სახელი და გვარი.</span></div>
           <div class="field" id="fCompany"><label for="company">კომპანია <i>*</i></label><div class="input"><input id="company" name="company" autocomplete="organization" placeholder="შპს ..." minlength="3" required></div><span class="err-msg">შეიყვანე კომპანიის სახელი (ინვოისისთვის).</span></div>
@@ -1293,7 +1313,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
           <div class="field" id="fPhone"><label for="phone">ტელეფონი <i>*</i></label><div class="input"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="+995 " placeholder="+995 5XX XX XX XX" required></div><span class="err-msg">შეიყვანე ნომერი, მაგ. +995 599 12 34 56. სხვა ქვეყნის ნომრისთვის შეცვალე კოდი.</span></div>
           <div class="field" id="fEmail"><label for="email">ელფოსტა <i>*</i></label><div class="input"><input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.ge" required></div><span class="err-msg">შეიყვანე სწორი ელფოსტა.</span></div>
         </div>
-        <div class="field" id="fFmt"><label for="fmt">ფორმატი <i>*</i></label><div class="input sel"><select id="fmt" name="fmt" required><option value="">აირჩიე ფორმატი</option><option value="online">ონლაინ (Google Meet) · 299 ₾ + დღგ</option><option value="office">ოფისში · 499 ₾ + დღგ</option></select></div><span class="err-msg">აირჩიე ფორმატი.</span></div>
+        <div class="field" id="fFmt"><label for="fmt">ფორმატი <i>*</i></label><div class="input sel"><select id="fmt" name="fmt" required><option value="">აირჩიე ფორმატი</option><option value="office">ოფისში (თბილისი) · 499 ₾</option><option value="online">ონლაინ (Google Meet) · 299 ₾</option></select></div><span class="err-msg">აირჩიე ფორმატი.</span></div>
         <input type="hidden" name="package" id="package"><input type="hidden" name="utm_source" id="utm">
         <div class="sum" aria-live="polite"><span>გადასახდელი</span><b class="tnum" id="sumAmt">—</b><small id="sumNote">აირჩიე ფორმატი</small></div>
         <p class="send-err" role="alert">რეგისტრაცია ვერ მოხერხდა. სცადე ხელახლა ან დაგვირეკე: +995 32 205 50 60.</p>
@@ -1319,7 +1339,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <details><summary>რა უნდა მოვამზადოთ?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>ჩამონათვალი, რა ინსტრუმენტებს იყენებს თითოეული დეპარტამენტი და, თუ იცით, რამდენი გიჯდებათ. რაც მეტი რეალური მაგალითი გექნებათ, მით უფრო ზუსტი იქნება გეგმა.</p></div></details>
       <details><summary>რა საჩუქარს ვიღებთ?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>ყველა მონაწილე კომპანია იღებს notes.unitty.io პლატფორმის 100 წუთს.</p></div></details>
       <details><summary>როგორ გადავიხადო?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>რეგისტრაციის შემდეგ გადახვალ გადახდის გვერდზე, სადაც ნახავ რეკვიზიტებს, თანხას და შენს უნიკალურ კოდს. გადარიცხვისას კოდი მიუთითე დანიშნულებაში - ასე სწრაფად დავადასტურებთ გადახდას.</p></div></details>
-      <details><summary>ინვოისს გამომიწერთ კომპანიაზე?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>კი. ფასი მოცემულია დღგ-ს გარეშე; ინვოისს კომპანიის სახელზე გამოგიწერთ.</p></div></details>
+      <details><summary>ინვოისს გამომიწერთ კომპანიაზე?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>კი. ფასი დღგ-ს ჩათვლითაა; ინვოისს კომპანიის სახელზე გამოგიწერთ.</p></div></details>
       <details><summary>ვორქშოფის შემდეგ თუ დაგვჭირდა დახმარება?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>გეგმას თავად განახორციელებთ. თუ დანერგვაში, ინტეგრაციებში ან გუნდის ტრენინგში დახმარება დაგჭირდებათ, ცალკე შემოგთავაზებთ.</p></div></details>
     </div>
   </div>
@@ -1352,7 +1372,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io", "telephone": "+995322055060", "email": "digital@unitty.io"}, {"@type": "Course", "name": "ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის", "description": "ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. 3 საათის განმავლობაში გიზიარებთ უახლეს AI & Tools-ს გუნდის ეფექტურობის გასაზრდელად და კონკურენტული უპირატესობის მოსაპოვებლად. საახალწლო შეთავაზება: 299 ₾ 3,250 ₾-ის ნაცვლად.", "inLanguage": "ka", "provider": {"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "blended", "startDate": "2026-12-22T11:00:00+04:00", "endDate": "2026-12-23T12:30:00+04:00"}, "offers": [{"@type": "Offer", "name": "ოფისში", "price": "499", "priceCurrency": "GEL"}, {"@type": "Offer", "name": "ონლაინ", "price": "299", "priceCurrency": "GEL"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "როდის და რამდენ ხანს გრძელდება?", "acceptedAnswer": {"@type": "Answer", "text": "2 შეხვედრაა: 22 და 23 დეკემბერს, ორივე დღეს 11:00-დან, თითო 1.5 საათი. მოსაწვევს გადახდის დადასტურების შემდეგ მიიღებთ ელფოსტით."}}, {"@type": "Question", "name": "რამდენ ადამიანს შეუძლია დასწრება?", "acceptedAnswer": {"@type": "Answer", "text": "ონლაინ ფორმატში ერთი გადახდა ნიშნავს ერთ მოწყობილობას: ეკრანთან რამდენი თანამშრომელიც გინდათ, იმდენი ისხდეს. ასე მთელი გუნდი ან დეპარტამენტი ერთ ფასად ესწრება."}}, {"@type": "Question", "name": "რა განსხვავებაა ოფისში და ონლაინ დასწრებას შორის?", "acceptedAnswer": {"@type": "Answer", "text": "პროგრამა ერთია. ოფისში ცოცხლად მუშაობთ ექსპერტთან და სხვა კომპანიებთან ერთად. ონლაინ იაფია, ჩაერთვებით ნებისმიერი ადგილიდან და მთელ გუნდს შეუძლია ერთი ეკრანიდან დასწრება."}}, {"@type": "Question", "name": "კონკრეტულ პლატფორმაზეა მიბმული?", "acceptedAnswer": {"@type": "Answer", "text": "არა. Unitty მულტიპლატფორმული ბრენდია: ვნერგავთ და ვიყენებთ სხვადასხვა ინსტრუმენტს, ამიტომ რეკომენდაციები თქვენს საჭიროებას ეფუძნება და არა ერთ კონკრეტულ სისტემას."}}, {"@type": "Question", "name": "რა შედეგით დავასრულებთ?", "acceptedAnswer": {"@type": "Answer", "text": "გეცოდინებათ, რას აკეთებთ დღეს და რამდენად ეფექტიანად, სად შეგიძლიათ დაზოგოთ, სად ღირს ინვესტიცია და რა ნაბიჯებით დაიწყოთ 2027 წელი. ბლუპრინტს შეხვედრებზე ერთად ვაწყობთ."}}, {"@type": "Question", "name": "რა უნდა მოვამზადოთ?", "acceptedAnswer": {"@type": "Answer", "text": "ჩამონათვალი, რა ინსტრუმენტებს იყენებს თითოეული დეპარტამენტი და, თუ იცით, რამდენი გიჯდებათ. რაც მეტი რეალური მაგალითი გექნებათ, მით უფრო ზუსტი იქნება გეგმა."}}, {"@type": "Question", "name": "რა საჩუქარს ვიღებთ?", "acceptedAnswer": {"@type": "Answer", "text": "ყველა მონაწილე კომპანია იღებს notes.unitty.io პლატფორმის 100 წუთს."}}, {"@type": "Question", "name": "როგორ გადავიხადო?", "acceptedAnswer": {"@type": "Answer", "text": "რეგისტრაციის შემდეგ გადახვალ გადახდის გვერდზე, სადაც ნახავ რეკვიზიტებს, თანხას და შენს უნიკალურ კოდს. გადარიცხვისას კოდი მიუთითე დანიშნულებაში - ასე სწრაფად დავადასტურებთ გადახდას."}}, {"@type": "Question", "name": "ინვოისს გამომიწერთ კომპანიაზე?", "acceptedAnswer": {"@type": "Answer", "text": "კი. ფასი მოცემულია დღგ-ს გარეშე; ინვოისს კომპანიის სახელზე გამოგიწერთ."}}, {"@type": "Question", "name": "ვორქშოფის შემდეგ თუ დაგვჭირდა დახმარება?", "acceptedAnswer": {"@type": "Answer", "text": "გეგმას თავად განახორციელებთ. თუ დანერგვაში, ინტეგრაციებში ან გუნდის ტრენინგში დახმარება დაგჭირდებათ, ცალკე შემოგთავაზებთ."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io", "telephone": "+995322055060", "email": "digital@unitty.io"}, {"@type": "Course", "name": "ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის", "description": "ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. 3 საათის განმავლობაში გიზიარებთ უახლეს AI & Tools-ს გუნდის ეფექტურობის გასაზრდელად და კონკურენტული უპირატესობის მოსაპოვებლად. საახალწლო შეთავაზება: 299 ₾ 3,250 ₾-ის ნაცვლად.", "inLanguage": "ka", "provider": {"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "blended", "startDate": "2026-12-22T11:00:00+04:00", "endDate": "2026-12-23T12:30:00+04:00"}, "offers": [{"@type": "Offer", "name": "ოფისში", "price": "499", "priceCurrency": "GEL"}, {"@type": "Offer", "name": "ონლაინ", "price": "299", "priceCurrency": "GEL"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "როდის და რამდენ ხანს გრძელდება?", "acceptedAnswer": {"@type": "Answer", "text": "2 შეხვედრაა: 22 და 23 დეკემბერს, ორივე დღეს 11:00-დან, თითო 1.5 საათი. მოსაწვევს გადახდის დადასტურების შემდეგ მიიღებთ ელფოსტით."}}, {"@type": "Question", "name": "რამდენ ადამიანს შეუძლია დასწრება?", "acceptedAnswer": {"@type": "Answer", "text": "ონლაინ ფორმატში ერთი გადახდა ნიშნავს ერთ მოწყობილობას: ეკრანთან რამდენი თანამშრომელიც გინდათ, იმდენი ისხდეს. ასე მთელი გუნდი ან დეპარტამენტი ერთ ფასად ესწრება."}}, {"@type": "Question", "name": "რა განსხვავებაა ოფისში და ონლაინ დასწრებას შორის?", "acceptedAnswer": {"@type": "Answer", "text": "პროგრამა ერთია. ოფისში ცოცხლად მუშაობთ ექსპერტთან და სხვა კომპანიებთან ერთად. ონლაინ იაფია, ჩაერთვებით ნებისმიერი ადგილიდან და მთელ გუნდს შეუძლია ერთი ეკრანიდან დასწრება."}}, {"@type": "Question", "name": "კონკრეტულ პლატფორმაზეა მიბმული?", "acceptedAnswer": {"@type": "Answer", "text": "არა. Unitty მულტიპლატფორმული ბრენდია: ვნერგავთ და ვიყენებთ სხვადასხვა ინსტრუმენტს, ამიტომ რეკომენდაციები თქვენს საჭიროებას ეფუძნება და არა ერთ კონკრეტულ სისტემას."}}, {"@type": "Question", "name": "რა შედეგით დავასრულებთ?", "acceptedAnswer": {"@type": "Answer", "text": "გეცოდინებათ, რას აკეთებთ დღეს და რამდენად ეფექტიანად, სად შეგიძლიათ დაზოგოთ, სად ღირს ინვესტიცია და რა ნაბიჯებით დაიწყოთ 2027 წელი. ბლუპრინტს შეხვედრებზე ერთად ვაწყობთ."}}, {"@type": "Question", "name": "რა უნდა მოვამზადოთ?", "acceptedAnswer": {"@type": "Answer", "text": "ჩამონათვალი, რა ინსტრუმენტებს იყენებს თითოეული დეპარტამენტი და, თუ იცით, რამდენი გიჯდებათ. რაც მეტი რეალური მაგალითი გექნებათ, მით უფრო ზუსტი იქნება გეგმა."}}, {"@type": "Question", "name": "რა საჩუქარს ვიღებთ?", "acceptedAnswer": {"@type": "Answer", "text": "ყველა მონაწილე კომპანია იღებს notes.unitty.io პლატფორმის 100 წუთს."}}, {"@type": "Question", "name": "როგორ გადავიხადო?", "acceptedAnswer": {"@type": "Answer", "text": "რეგისტრაციის შემდეგ გადახვალ გადახდის გვერდზე, სადაც ნახავ რეკვიზიტებს, თანხას და შენს უნიკალურ კოდს. გადარიცხვისას კოდი მიუთითე დანიშნულებაში - ასე სწრაფად დავადასტურებთ გადახდას."}}, {"@type": "Question", "name": "ინვოისს გამომიწერთ კომპანიაზე?", "acceptedAnswer": {"@type": "Answer", "text": "კი. ფასი დღგ-ს ჩათვლითაა; ინვოისს კომპანიის სახელზე გამოგიწერთ."}}, {"@type": "Question", "name": "ვორქშოფის შემდეგ თუ დაგვჭირდა დახმარება?", "acceptedAnswer": {"@type": "Answer", "text": "გეგმას თავად განახორციელებთ. თუ დანერგვაში, ინტეგრაციებში ან გუნდის ტრენინგში დახმარება დაგჭირდებათ, ცალკე შემოგთავაზებთ."}}]}]}
 </script>
 
 <script>
@@ -1471,18 +1491,18 @@ if($('#compare')) once($('#compare'),'in'); if($('#steps')) once($('#steps'),'in
 
 
 /* WORKSHOP (v1): format (office/online) synced across hero, format cards and form; price incl. 18% VAT */
-const WS={office:{net:499,label:'ოფისში'},online:{net:299,label:'ონლაინ'}}, VALUE=3250, VAT=0.18;
+const WS={office:{net:499,label:'ოფისში'},online:{net:299,label:'ონლაინ'}}, VALUE=3250, VAT=0; /* v7: listed prices already include VAT */
 const WS_STATE={fmt:''};
 const gel=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾';
 function setFmt(f,src){ if(!WS[f]) return; WS_STATE.fmt=f; const p=WS[f]; const fs=$('#fmt'); if(fs&&fs.value!==f) fs.value=f; $('#fFmt')&&$('#fFmt').classList.remove('bad');
   $$('.wsf button').forEach(b=>{ const on=b.dataset.fmt===f; b.setAttribute('aria-checked',on); b.tabIndex=on?0:-1; });
   $$('[data-price]').forEach(el=>el.textContent=p.net+' ₾'); $$('[data-times]').forEach(el=>el.textContent=Math.floor(VALUE/p.net)+'-ჯერ');
-  $('#sumAmt').textContent=gel(p.net*(1+VAT)); $('#sumNote').textContent=p.net+' ₾ + 18% დღგ';
+  $('#sumAmt').textContent=gel(p.net*(1+VAT)); $('#sumNote').textContent='დღგ-ს ჩათვლით';
   $$('.fmt2 .plan').forEach(pl=>pl.classList.toggle('pop',pl.dataset.plan===f));
   if(src) try{ window.UnittyTracking&&UnittyTracking.event('ws_format_'+f,{src}); }catch(_){} }
 $$('.wsf').forEach(g=>{ const bs=$$('button',g); bs.forEach((b,i)=>{ b.addEventListener('click',()=>setFmt(b.dataset.fmt,'toggle'));
   b.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight'||e.key==='ArrowDown') j=(i+1)%bs.length; if(e.key==='ArrowLeft'||e.key==='ArrowUp') j=(i-1+bs.length)%bs.length; if(j!==null){ e.preventDefault(); bs[j].click(); bs[j].focus(); } }); }); });
-$$('.fmt2 .pick').forEach(b=>b.addEventListener('click',()=>{ setFmt(b.closest('.plan').dataset.plan,'card'); (innerWidth<900?$('#leadForm'):$('#lead')).scrollIntoView({behavior:RM.matches?'auto':'smooth'}); setTimeout(()=>$('#name').focus({preventScroll:true}),RM.matches?0:700); }));
+$$('.fmt2 .plan').forEach(b=>b.addEventListener('click',()=>{ setFmt(b.dataset.plan,'card'); (innerWidth<900?$('#leadForm'):$('#lead')).scrollIntoView({behavior:RM.matches?'auto':'smooth'}); setTimeout(()=>$('#name').focus({preventScroll:true}),RM.matches?0:700); }));
 $('#fmt').addEventListener('change',e=>{ if(e.target.value) setFmt(e.target.value,'select'); else { WS_STATE.fmt=''; $('#sumAmt').textContent='—'; $('#sumNote').textContent='აირჩიე ფორმატი'; } });
 
 /* practice tracks (tabs) */
@@ -1502,7 +1522,7 @@ const geoDigits=()=>{ let d=phone.value.replace(/\D/g,''); if(d.startsWith('995'
 phone.addEventListener('focus',()=>{ if(!phone.value.trim()) phone.value='+995 '; });
 phone.addEventListener('input',()=>{ $('#fPhone').classList.toggle('intl',intl()); if(!phone.value.trim()) return; if(intl()){ phone.value=phone.value.replace(/[^\d+ ]/g,'').slice(0,20); return; } if(/^\s*\+?\s*9?9?\s*$/.test(phone.value)) return; const d=geoDigits().slice(0,9); phone.value='+995 '+[d.slice(0,3),d.slice(3,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); });
 const phoneFull=()=>intl()?'+'+phone.value.replace(/\D/g,''):'+995'+geoDigits();
-const rules={fName:()=>$('#name').value.trim().length>=2,fPhone:()=>intl()?/^\d{8,15}$/.test(phone.value.replace(/\D/g,'')):/^5\d{8}$|^[23]\d{8}$/.test(geoDigits()),fEmail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()),fCompany:()=>$('#company').value.trim().length>=3,fTrack:()=>$('#track').value!=='',fFmt:()=>!!WS[$('#fmt').value]};
+const rules={fName:()=>$('#name').value.trim().length>=2,fPhone:()=>intl()?/^\d{8,15}$/.test(phone.value.replace(/\D/g,'')):/^5\d{8}$|^[23]\d{8}$/.test(geoDigits()),fEmail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()),fCompany:()=>$('#company').value.trim().length>=3,fFmt:()=>!!WS[$('#fmt').value]};
 Object.keys(rules).forEach(id=>{ const f=$('#'+id); const inp=$('input,select',f); inp.addEventListener('blur',()=>{ if(inp.value) f.classList.toggle('bad',!rules[id]()); }); ['input','change'].forEach(t=>inp.addEventListener(t,()=>{ if(f.classList.contains('bad')) f.classList.toggle('bad',!rules[id]()); })); });
 form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Object.keys(rules).forEach(id=>{ const ok=rules[id](); $('#'+id).classList.toggle('bad',!ok); if(!ok&&!first) first=$('#'+id+' input, #'+id+' select'); }); if(first){ first.focus(); if(window.UnittyTracking) window.UnittyTracking.event('form_invalid',{}); return; }
   /* real submission (workshop.unitty.io): same /api/lead endpoint, attribution and thank-you flow as every Unitty landing */
@@ -1510,7 +1530,7 @@ form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Ob
   const Tr=window.UnittyTracking, pkg=WS_STATE.fmt, ref=wsRef(), track=$('#track').value, net=WS[pkg].net;
   const attribution=Tr?Tr.getAttribution():{landing_version:'workshop',submission_url:location.href};
   const event_id=Tr?Tr.newEventId():String(Date.now());
-  const users='', nowuse=''; const sel=['Workshop: 2027 Tech Blueprint (22-23 Dec 2026, 11:00)','Format: '+pkg+' ('+net+' GEL + VAT = '+(net*1.18).toFixed(2)+' GEL)','For: '+track,'Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
+  const users='', nowuse=''; const sel=['Workshop: 2027 Tech Blueprint (22-23 Dec 2026, 11:00)','Format: '+pkg+' ('+net+' GEL incl. VAT)','Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
   /* crm-v95: no "where did you hear" question; Lead Source comes from UTM / click id / referrer, else Direct */
   const heardFrom=detectSource(attribution);
   const payload={ fullName:$('#name').value.trim(), phone:phoneFull(), email:$('#email').value.trim(), company:$('#company').value.trim(), heardFrom,

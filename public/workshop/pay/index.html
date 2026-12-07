@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- workshop.unitty.io: built on the banks/crm designer page (banks-v15, workplace v1 CSS layer) on 2026-11-24 as an independent landing with its own tracking.
      Registration -> /api/lead -> /workshop/pay/ (bank transfer, no thank-you page). Source: landings/workshop.page.html (Georgian only). -->
-<title>გადახდა · CRM ვორქშოფი | Unitty</title>
-<meta name="description" content="3-საათიანი ვორქშოფი: 1.5 საათი თეორია და 1.5 საათი პრაქტიკა 3 მიმართულებით. ერთად ავაწყობთ შენს Zoho Bigin-ს ან Zoho CRM-ს. ოფისში 499 ₾, ონლაინ 299 ₾ + დღგ.">
+<title>გადახდა · 2027 Tech Blueprint | Unitty</title>
+<meta name="description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta name="unitty-landing" content="workshop">
-<meta name="unitty-version" content="v1-2026-11-24">
+<meta name="unitty-version" content="v7-2026-12-07">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unitty">
 <meta property="og:url" content="https://workshop.unitty.io/">
-<meta property="og:title" content="CRM ვორქშოფი: 3 საათში აწყობილი CRM | Unitty">
-<meta property="og:description" content="3-საათიანი ვორქშოფი: 1.5 საათი თეორია და 1.5 საათი პრაქტიკა 3 მიმართულებით. ერთად ავაწყობთ შენს Zoho Bigin-ს ან Zoho CRM-ს. ოფისში 499 ₾, ონლაინ 299 ₾ + დღგ.">
+<meta property="og:title" content="გადახდა · 2027 Tech Blueprint | Unitty">
+<meta property="og:description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta property="og:image" content="https://workshop.unitty.io/og/workshop.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,8 +22,8 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CRM ვორქშოფი: 3 საათში აწყობილი CRM | Unitty">
-<meta name="twitter:description" content="3-საათიანი ვორქშოფი: 1.5 საათი თეორია და 1.5 საათი პრაქტიკა 3 მიმართულებით. ერთად ავაწყობთ შენს Zoho Bigin-ს ან Zoho CRM-ს. ოფისში 499 ₾, ონლაინ 299 ₾ + დღგ.">
+<meta name="twitter:title" content="გადახდა · 2027 Tech Blueprint | Unitty">
+<meta name="twitter:description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta name="twitter:image" content="https://workshop.unitty.io/og/workshop.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
@@ -1041,10 +1041,9 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     </div>
     <div class="pay-grid">
       <div class="pay-card">
-        <div class="pc-row"><span>ვორქშოფი</span><b>CRM ვორქშოფი · 3 საათი</b></div>
+        <div class="pc-row"><span>ვორქშოფი</span><b>2027 Tech Blueprint · 22 და 23 დეკემბერი, 11:00</b></div>
         <div class="pc-row"><span>ფორმატი</span><b id="pFmt">ოფისში</b></div>
-        <div class="pc-row"><span>მიმართულება</span><b id="pTrack">-</b></div>
-        <div class="pc-amt"><span>გადასახდელი</span><b class="tnum" id="pAmt">588.82 ₾</b><small id="pAmtNote">499 ₾ + 18% დღგ</small></div>
+                <div class="pc-amt"><span>გადასახდელი</span><b class="tnum" id="pAmt">499.00 ₾</b><small id="pAmtNote">დღგ-ს ჩათვლით</small></div>
         <div class="pc-ref"><span>დანიშნულება (აუცილებლად მიუთითე)</span><div class="copy"><code id="pRef">ვორქშოფი WS-000000</code><button type="button" class="cp" data-copy="pRef">კოპირება</button></div></div>
       </div>
       <div class="pay-card" id="bankBox">
@@ -1061,7 +1060,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     </div>
     <div class="pay-done">
       <button class="btn btn-primary btn-xl" type="button" id="paidBtn">გადავიხადე <span class="arr" aria-hidden="true">→</span></button>
-      <p class="pay-ok" id="paidOk" role="status" hidden>მადლობა! გადახდას დავადასტურებთ და ვორქშოფის თარიღს და მოსაწვევს ელფოსტით გამოგიგზავნით.</p>
+      <p class="pay-ok" id="paidOk" role="status" hidden>მადლობა! გადახდას დავადასტურებთ და 22 და 23 დეკემბრის შეხვედრების მოსაწვევს ელფოსტით გამოგიგზავნით.</p>
       <p class="pay-err" id="paidErr" role="alert" hidden>შეტყობინება ვერ გაიგზავნა. არაფერი უშავს - გადახდას ბანკის ამონაწერით ვნახავთ.</p>
       <ul class="micro"><li>ინვოისი კომპანიაზე: digital@unitty.io</li><li>კითხვები: +995 32 205 50 60</li></ul>
     </div>
@@ -1085,16 +1084,16 @@ const PAY = {
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 try{ localStorage.removeItem('unitty-lang'); }catch(e){}
 const q=new URLSearchParams(location.search);
-const FMT={office:{net:499,label:'ოფისში'},online:{net:299,label:'ონლაინ'}};
+const FMT={office:{net:499,label:'ოფისში (თბილისი)'},online:{net:299,label:'ონლაინ (Google Meet)'}};
 const TRK={'Marketing & Sales':'მარკეტინგი და გაყიდვები','Operations':'საოპერაციო მიმართულება','Finance & Analytics':'ფინანსები და ანალიტიკა'};
 const f=FMT[q.get('f')]?q.get('f'):'office', p=FMT[f];
 const ref=/^WS-\d{6}$/.test(q.get('ref')||'')?q.get('ref'):'', lid=/^\d{6,25}$/.test(q.get('lid')||'')?q.get('lid'):'';
 const name=(q.get('name')||'').slice(0,40);
 console.info('>>> ws pay view', {f, ref, lid:!!lid});
 if(name) $('#pName').textContent=', '+name;
-$('#pFmt').textContent=p.label; $('#pTrack').textContent=TRK[q.get('t')]||'-';
-$('#pAmt').textContent=(p.net*1.18).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾';
-$('#pAmtNote').textContent=p.net+' ₾ + 18% დღგ';
+$('#pFmt').textContent=p.label;
+$('#pAmt').textContent=(p.net).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾';
+$('#pAmtNote').textContent='დღგ-ს ჩათვლით'; /* v7: prices include VAT */
 $('#pRef').textContent='ვორქშოფი '+(ref||'- კოდი ელფოსტით მოგივა');
 const ready=PAY.accounts.length && PAY.accounts.every(a=>!/XX/.test(a.iban));
 if(ready){
