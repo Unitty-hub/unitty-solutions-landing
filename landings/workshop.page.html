@@ -1101,6 +1101,26 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 .hero-c .h1 .mark{white-space:normal}
 .hero-c .h1 .sub{font-size:.62em}
 @media(max-width:520px){.hero-out{display:grid;grid-template-columns:1fr 1fr;max-width:360px}.hero-out li{font-size:14px;padding:9px 10px;text-align:left;line-height:1.25}}
+
+/* ---- v6 (2026-12-07) ---- */
+.hero-out li::before{content:none}
+.hero-out li svg{flex:none;width:18px;height:18px;color:var(--lime)}
+.seats{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--f-body);color:var(--fg);padding:8px 14px;border-radius:var(--r-pill);border:1px solid rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
+.seats i{width:9px;height:9px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 0 rgba(255,107,107,.6);animation:seatPulse 1.4s ease-out infinite}
+.seats b{color:var(--danger)}
+.seats.blink{animation:seatBlink 1.4s ease-in-out infinite}
+@keyframes seatPulse{0%{box-shadow:0 0 0 0 rgba(255,107,107,.6)}100%{box-shadow:0 0 0 10px rgba(255,107,107,0)}}
+@keyframes seatBlink{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.seats i,.seats.blink{animation:none}}
+.offer-price{align-items:center}
+.offer-price s{font:700 clamp(28px,6vw,40px)/1 var(--f-mono)}
+.offer .seats{margin-top:12px}
+.bpmn{display:block;width:100%;height:auto}
+.bpmn-p{display:none;max-width:440px;margin:0 auto}
+#blueprint .fd{max-width:1120px}
+@media(min-width:900px){#blueprint .fd-canvas{padding:22px 24px}}
+@media(max-width:759px){.bpmn-l{display:none}.bpmn-p{display:block}.fd-canvas{padding:14px 8px 12px}}
+.plan-for{display:flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -1120,11 +1140,12 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <span class="ln"><span class="mark">გაციფრულების გეგმას<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="uline" d="M3 14 C 80 4, 200 4, 297 12"/></svg></span></span>
       <span class="ln sub">შენი ბიზნესისთვის</span>
     </h1>
-    <p class="lead" data-hero>3 საათის განმავლობაში გიზიარებთ უახლეს AI & Tools-ს გუნდის ეფექტურობის გასაზრდელად და კონკურენტული უპირატესობის მოსაპოვებლად.</p>
+    <p class="lead" data-hero>3 საათის განმავლობაში გიზიარებთ უახლეს ინსტრუმენტებს გუნდის ეფექტურობის გასაზრდელად და კონკურენტული უპირატესობისთვის.</p>
     <div class="cta-row" data-hero>
       <a href="#lead" class="btn btn-primary btn-xl" data-cta="hero">დაჯავშნე ადგილი <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <ul class="hero-out" data-hero aria-label="შედეგად მიიღებ"><li>Q1–Q2 2027-ის გეგმა</li><li>ხარჯების შემცირება</li><li>ახალი ინსტრუმენტები</li><li>ტენდენციები</li></ul>
+    <ul class="hero-out" data-hero aria-label="შედეგად მიიღებ"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14l2 2 4-4"/></svg>Q1–Q2 2027 გეგმა</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6 6 4-4 8 8"/><path d="M15 16h6v-6"/></svg>ხარჯების შემცირება</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.8 4.7L16.5 9.5l-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1-2.1-.9 2.1-.9z"/></svg>AI ინსტრუმენტები</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>სიახლეები</li></ul>
+    <p class="seats blink" data-hero><i aria-hidden="true"></i>დარჩენილია <b>3 ადგილი</b></p>
   </div>
 </section>
 
@@ -1145,28 +1166,12 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 <section class="sec" id="blueprint" style="background:var(--bg-2);border-block:1px solid var(--line)" aria-labelledby="bpH">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2 class="display h2" id="bpH">რას მიიღებთ შედეგად</h2>
+      <h2 class="display h2" id="bpH">გაციფრულების გეგმა</h2>
       <p class="sec-sub">დაგეგმე წელი ბაზრის ექსპერტებთან ერთად.</p>
     </div>
-    <figure class="fd rv" aria-label="2027 Tech Blueprint-ის ნიმუში: დეპარტამენტების მიხედვით ახლანდელი მდგომარეობა და 2027 წლის გადაწყვეტა">
-      <div class="fd-bar" aria-hidden="true"><i></i><i></i><i></i><span>2027 Tech Blueprint</span><em>მაგალითი</em></div>
-      <div class="fd-canvas">
-        <div class="fd-root">შპს „მაგალითი“<small>35 თანამშრომელი</small></div>
-        <div class="fd-cols" aria-hidden="true"><div class="fd-h r">ახლა</div><div></div><div class="fd-h g">2027</div></div>
-        <div class="fd-dep"><b>გაყიდვები</b><div class="fd-cols">
-          <div class="fd-n r"><strong>Excel + WhatsApp</strong><span>ლიდები იკარგება</span></div><div class="fd-ar" aria-hidden="true"></div>
-          <div class="fd-n g"><strong>CRM + ჩატები ერთად</strong><span>ყველა ლიდი სისტემაში</span></div></div></div>
-        <div class="fd-dep"><b>მარკეტინგი</b><div class="fd-cols">
-          <div class="fd-n r"><strong>4 ცალკე სერვისი</strong><span>610 ₾/თვე</span></div><div class="fd-ar" aria-hidden="true"></div>
-          <div class="fd-n g"><strong>1 პლატფორმა</strong><span>−45% ხარჯი</span></div></div></div>
-        <div class="fd-dep"><b>ოპერაციები</b><div class="fd-cols">
-          <div class="fd-n r"><strong>ქაღალდი და ზარები</strong><span>არ არის გაციფრულებული</span></div><div class="fd-ar" aria-hidden="true"></div>
-          <div class="fd-n g"><strong>ავტომატური დავალებები</strong><span>−20 სთ/თვე</span></div></div></div>
-        <div class="fd-dep"><b>ფინანსები</b><div class="fd-cols">
-          <div class="fd-n r"><strong>ამონაწერი ხელით</strong><span>15 სთ/თვე</span></div><div class="fd-ar" aria-hidden="true"></div>
-          <div class="fd-n g"><strong>ბანკი → სისტემა</strong><span>ავტომატურად</span></div></div></div>
-        <div class="fd-sum"><div class="r">ხარჯი<b>1,840 ₾</b>თვეში</div><div class="fd-ar" aria-hidden="true"></div><div class="g">ხარჯი<b>1,150 ₾</b>+ 40 სთ დაზოგილი</div></div>
-      </div>
+    <figure class="fd rv">
+      <div class="fd-bar" aria-hidden="true"><i></i><i></i><i></i><span>Tech Blueprint</span><em>მაგალითი</em></div>
+      <div class="fd-canvas"><svg class="bpmn bpmn-l" viewBox="0 0 1260 646" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BPMN ნახაზი: 4 დეპარტამენტის პროცესი, 2026 წლის მდგომარეობა წითლად და 2027 წლის გაუმჯობესება მწვანედ"><defs><marker id="arL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A6A6B2"/></marker></defs><text x="0" y="24" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">შპს „მაგალითი“ · გაციფრულების გეგმა</text><rect x="1100" y="12" width="14" height="14" rx="3" fill="rgba(255,107,107,.15)" stroke="#FF6B6B"/><text x="1122" y="24" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">2026</text><rect x="1180" y="12" width="14" height="14" rx="3" fill="none" stroke="#C1FD3A"/><text x="1202" y="24" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">2027</text><rect x="0" y="44" width="1260" height="150" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="40" y1="44" x2="40" y2="194" stroke="rgba(255,255,255,.16)"/><text x="20.0" y="119.0" transform="rotate(-90 20.0 119.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">გაყიდვები</text><rect x="0" y="194" width="1260" height="150" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="40" y1="194" x2="40" y2="344" stroke="rgba(255,255,255,.16)"/><text x="20.0" y="269.0" transform="rotate(-90 20.0 269.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">ოპერაციები</text><rect x="0" y="344" width="1260" height="150" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="40" y1="344" x2="40" y2="494" stroke="rgba(255,255,255,.16)"/><text x="20.0" y="419.0" transform="rotate(-90 20.0 419.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">ფინანსები</text><rect x="0" y="494" width="1260" height="150" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="40" y1="494" x2="40" y2="644" stroke="rgba(255,255,255,.16)"/><text x="20.0" y="569.0" transform="rotate(-90 20.0 569.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">მენეჯმენტი</text><circle cx="90" cy="92" r="15" fill="#12121F" stroke="#F5F5F2" stroke-width="1.8"/><text x="90" y="132" text-anchor="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px">ახალი ლიდი</text><path d="M105 92 L140 92" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arL)"/><path d="M395 72 L415 92 L395 112 L375 92 Z" fill="#12121F" stroke="#F5F5F2" stroke-width="1.8"/><path d="M388 85 L402 99 M402 85 L388 99" stroke="#F5F5F2" stroke-width="2"/><path d="M350 92 L375 92" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arL)"/><text x="405" y="136" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px">შეთანხმდით</text><rect x="140" y="60" width="210" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="154" y="87" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">ლიდის აღრიცხვა</text><text x="154" y="110" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: Excel + WhatsApp</text><line x1="148" y1="124" x2="148" y2="136" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M152 136 L140 136 L140 170 L152 170" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="154" y="160" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027: CRM + ჩატები</text><rect x="450" y="210" width="210" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="464" y="237" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">შეკვეთის შესრულება</text><text x="464" y="260" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: ქაღალდი, ზარები</text><line x1="458" y1="274" x2="458" y2="286" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M462 286 L450 286 L450 320 L462 320" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="464" y="310" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027: ავტომატიზაცია</text><rect x="715" y="360" width="210" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="729" y="387" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">ინვოისი და გადახდა</text><text x="729" y="410" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: ამონაწერი ხელით</text><line x1="723" y1="424" x2="723" y2="436" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M727 436 L715 436 L715 470 L727 470" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="729" y="460" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027: ბანკი → სისტემა</text><rect x="980" y="510" width="210" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="994" y="537" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">რეპორტინგი</text><text x="994" y="560" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: ხელით, Excel-ში</text><line x1="988" y1="574" x2="988" y2="586" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M992 586 L980 586 L980 620 L992 620" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="994" y="610" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027: ლაივ დაფა + AI</text><path d="M395 112 L395 242 L450 242" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arL)"/><path d="M660 242 L687 242 L687 392 L715 392" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arL)"/><path d="M925 392 L952 392 L952 542 L980 542" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arL)"/><path d="M1190 542 L1217 542" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arL)"/><circle cx="1232" cy="542" r="15" fill="#12121F" stroke="#F5F5F2" stroke-width="4"/></svg><svg class="bpmn bpmn-p" viewBox="0 0 440 748" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BPMN ნახაზი: 4 დეპარტამენტის პროცესი, 2026 წლის მდგომარეობა წითლად და 2027 წლის გაუმჯობესება მწვანედ"><defs><marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A6A6B2"/></marker></defs><text x="0" y="22" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">შპს „მაგალითი“</text><rect x="0" y="34" width="14" height="14" rx="3" fill="rgba(255,107,107,.15)" stroke="#FF6B6B"/><text x="22" y="46" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">2026</text><rect x="80" y="34" width="14" height="14" rx="3" fill="none" stroke="#C1FD3A"/><text x="102" y="46" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">2027</text><rect x="0" y="58" width="440" height="250" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="34" y1="58" x2="34" y2="308" stroke="rgba(255,255,255,.16)"/><text x="17.0" y="183.0" transform="rotate(-90 17.0 183.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">გაყიდვები</text><rect x="0" y="308" width="440" height="124" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="34" y1="308" x2="34" y2="432" stroke="rgba(255,255,255,.16)"/><text x="17.0" y="370.0" transform="rotate(-90 17.0 370.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">ოპერაციები</text><rect x="0" y="432" width="440" height="124" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="34" y1="432" x2="34" y2="556" stroke="rgba(255,255,255,.16)"/><text x="17.0" y="494.0" transform="rotate(-90 17.0 494.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">ფინანსები</text><rect x="0" y="556" width="440" height="190" fill="none" stroke="rgba(255,255,255,.16)"/><line x1="34" y1="556" x2="34" y2="746" stroke="rgba(255,255,255,.16)"/><text x="17.0" y="651.0" transform="rotate(-90 17.0 651.0)" text-anchor="middle" dominant-baseline="middle" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px;font-weight:600">მენეჯმენტი</text><circle cx="144" cy="88" r="15" fill="#12121F" stroke="#F5F5F2" stroke-width="1.8"/><text x="168" y="93" text-anchor="start" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px">ახალი ლიდი</text><path d="M144 103 L144 142" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arP)"/><rect x="46" y="144" width="196" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="60" y="171" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">ლიდის აღრიცხვა</text><text x="60" y="194" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: Excel + WhatsApp</text><line x1="242" y1="176.0" x2="256" y2="176.0" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M268 148.0 L256 148.0 L256 204.0 L268 204.0" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="270" y="172.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027:</text><text x="270" y="194.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:600">CRM + ჩატები</text><rect x="46" y="338" width="196" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="60" y="365" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">შეკვეთის შესრულება</text><text x="60" y="388" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: ქაღალდი, ზარები</text><line x1="242" y1="370.0" x2="256" y2="370.0" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M268 342.0 L256 342.0 L256 398.0 L268 398.0" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="270" y="366.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027:</text><text x="270" y="388.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:600">ავტომატიზაცია</text><rect x="46" y="462" width="196" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="60" y="489" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">ინვოისი და გადახდა</text><text x="60" y="512" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: ამონაწერი ხელით</text><line x1="242" y1="494.0" x2="256" y2="494.0" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M268 466.0 L256 466.0 L256 522.0 L268 522.0" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="270" y="490.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027:</text><text x="270" y="512.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:600">ბანკი → სისტემა</text><rect x="46" y="586" width="196" height="64" rx="10" fill="rgba(255,107,107,.09)" stroke="#FF6B6B" stroke-width="1.5"/><text x="60" y="613" fill="#F5F5F2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:17px;font-weight:700">რეპორტინგი</text><text x="60" y="636" fill="#FF6B6B" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:14px;font-weight:600">2026: ხელით, Excel-ში</text><line x1="242" y1="618.0" x2="256" y2="618.0" stroke="#C1FD3A" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M268 590.0 L256 590.0 L256 646.0 L268 646.0" fill="none" stroke="#C1FD3A" stroke-width="1.6"/><text x="270" y="614.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:700">2027:</text><text x="270" y="636.0" fill="#C1FD3A" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:16px;font-weight:600">ლაივ დაფა + AI</text><path d="M144 208 L144 231" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arP)"/><path d="M144 232 L164 252 L144 272 L124 252 Z" fill="#12121F" stroke="#F5F5F2" stroke-width="1.8"/><path d="M137 245 L151 259 M151 245 L137 259" stroke="#F5F5F2" stroke-width="2"/><text x="172" y="257" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px">შეთანხმდით</text><path d="M144 272 L144 338" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arP)"/><path d="M144 402 L144 462" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arP)"/><path d="M144 526 L144 586" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arP)"/><path d="M144 650 L144 684" fill="none" stroke="#A6A6B2" stroke-width="1.6" marker-end="url(#arP)"/><circle cx="144" cy="700" r="15" fill="#12121F" stroke="#F5F5F2" stroke-width="4"/><text x="170" y="705" text-anchor="start" fill="#A6A6B2" style="font-family:'Unitty Text',system-ui,sans-serif;font-size:15px">დასრულება</text></svg></div>
     </figure>
   </div>
 </section>
@@ -1179,21 +1184,21 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <p class="sec-sub">შეხვედრების მიზანია, გაიაზროთ თქვენი მოცემულობა და შეარჩიოთ სწორი ინსტრუმენტები განვითარებისთვის.</p>
     </div>
     <div class="meet rv">
-      <div class="meet-head"><span class="meet-n">1</span><div><b>სად ხართ დღეს და რა შეიცვალა</b><small>1.5 საათი · მოცემულობა და სიახლეები</small></div><span class="meet-date">22 დეკ · 11:00</span></div>
+      <div class="meet-head"><span class="meet-n">1</span><div><b>სად ხართ დღეს და რა შეიცვალა</b><small>1.5 საათი</small></div></div>
       <ol class="agenda">
-        <li><div><b>გაცნობა და მიზნები</b><small>რას ელოდებით 2027 წლისგან, რა უშლით ხელს დღეს</small></div></li>
-        <li><div><b>ციფრული ინფრასტრუქტურის რუკა</b><small>დეპარტამენტი → ინსტრუმენტი → ხარჯი: რას იყენებთ და რამდენად ეფექტიანად</small></div></li>
-        <li><div><b>რა შეიცვალა 2026-ში</b><small>AI ასისტენტები და აგენტები, ავტომატიზაცია, ახალი ინსტრუმენტები და ტრენდები</small></div></li>
-        <li><div><b>კითხვა-პასუხი და მომზადება</b><small>რა მოიფიქროთ და მოამზადოთ მეორე შეხვედრამდე</small></div></li>
+        <li><div><b>გაცნობა და მიზნები</b></div></li>
+        <li><div><b>ციფრული ინფრასტრუქტურის რუკა</b></div></li>
+        <li><div><b>რა შეიცვალა 2026-ში</b></div></li>
+        <li><div><b>კითხვა-პასუხი და მომზადება</b></div></li>
       </ol>
     </div>
     <div class="meet rv">
-      <div class="meet-head"><span class="meet-n">2</span><div><b>2027 წლის გეგმა · პრაქტიკა</b><small>1.5 საათი · ერთად ვწერთ ბლუპრინტს</small></div><span class="meet-date">23 დეკ · 11:00</span></div>
+      <div class="meet-head"><span class="meet-n">2</span><div><b>2027 წლის გეგმა · პრაქტიკა</b><small>1.5 საათი</small></div></div>
       <ol class="agenda">
-        <li><div><b>პირველი დღის დასკვნები</b><small>სად იკარგება დრო და ფული ყველაზე მეტად</small></div></li>
-        <li><div><b>დეპარტამენტების მიხედვით</b><small>გაყიდვები, მარკეტინგი, ოპერაციები, ფინანსები, მენეჯმენტი: რა გავაუმჯობესოთ და რით</small></div></li>
-        <li><div><b>ბიუჯეტი</b><small>სად შევამციროთ ხარჯი და სად ჩავდოთ</small></div></li>
-        <li><div><b>Q1–Q2 2027 სამოქმედო გეგმა</b><small>პირველი ნაბიჯები, პასუხისმგებლები და ვადები</small></div></li>
+        <li><div><b>პირველი დღის დასკვნები</b></div></li>
+        <li><div><b>დეპარტამენტების მიხედვით</b></div></li>
+        <li><div><b>ბიუჯეტი</b></div></li>
+        <li><div><b>Q1–Q2 2027 სამოქმედო გეგმა</b></div></li>
       </ol>
     </div>
   </div>
@@ -1206,8 +1211,9 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <h2 class="display h2" id="valH">საახალწლო შეთავაზება</h2>
     </div>
     <div class="offer rv">
-      <div class="offer-price"><b class="tnum">299 ₾</b><s class="tnum">3,250 ₾</s></div>
+      <div class="offer-price"><s class="tnum">3,250 ₾</s><b class="tnum">299 ₾</b></div>
       <small>+ დღგ · ონლაინ დასწრება</small>
+      <p class="seats blink"><i aria-hidden="true"></i>დარჩენილია <b>3 ადგილი</b></p>
     </div>
   </div>
 </section>
@@ -1216,13 +1222,12 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 <section class="sec" id="formats" aria-labelledby="fmtH">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2 class="display h2" id="fmtH">დაესწარით ოფისში ან ონლაინ</h2>
+      <h2 class="display h2" id="fmtH">აირჩიე შეხვედრის ფორმატი</h2>
     </div>
     <div class="plans fmt2">
       <article class="plan pop rv" data-plan="office">
-        <span class="badge">ცოცხალი დისკუსია</span>
-        <h3 class="plan-name">ოფისში</h3>
-        <p class="plan-for">ჩვენს ოფისში, სხვა კომპანიებთან ერთად</p>
+                <h3 class="plan-name">ოფისში</h3>
+        <p class="plan-for">📍 თბილისი, უნივერსიტეტის ქუჩა 17A</p>
         <div class="price"><div class="pl"><span class="amt tnum">499 ₾</span><span class="side"><span class="once">+ დღგ</span><span class="once"><s>3,250 ₾</s></span></span></div></div>
         <ul class="ticks">
           <li>22 და 23 დეკემბერი, 11:00, 2 × 1.5 საათი</li>
@@ -1233,9 +1238,8 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
         <button class="btn btn-primary pick" type="button">ოფისში დავესწრებით</button>
       </article>
       <article class="plan rv" data-plan="online">
-        <span class="badge">მთელი გუნდი</span>
-        <h3 class="plan-name">ონლაინ</h3>
-        <p class="plan-for">საიდანაც გინდათ</p>
+                <h3 class="plan-name">ონლაინ</h3>
+        <p class="plan-for">💻 Google Meet</p>
         <div class="price"><div class="pl"><span class="amt tnum">299 ₾</span><span class="side"><span class="once">+ დღგ</span><span class="once"><s>3,250 ₾</s></span></span></div></div>
         <ul class="ticks">
           <li>იგივე 2 შეხვედრა, იგივე პროგრამა</li>
@@ -1273,19 +1277,13 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 <section class="sec final" id="lead" aria-labelledby="leadH">
   <div class="wrap final-grid">
     <div class="final-copy rv">
-      <h2 class="display" id="leadH">2027-ს <span class="accent">გეგმით დაიწყებთ</span></h2>
+      <h2 class="display" id="leadH">2027 წლის <span class="accent">გაციფრულების გეგმა</span></h2>
       <ul class="micro"><li>22 და 23 დეკემბერი, 11:00</li><li>ოფისში 499 ₾ ან ონლაინ 299 ₾ + დღგ</li><li>ადგილი ჯავშნდება გადახდის შემდეგ</li><li>ინვოისი კომპანიაზე</li><li>notes.unitty.io-ს 100 წუთი საჩუქრად</li></ul>
       <div class="host"><img src="/banks/media/giorgi-avatar.jpg" alt="გიორგი კორძახია" width="64" height="64" loading="lazy" decoding="async"><div class="host-txt"><small>ვორქშოფს გაუძღვება</small><b>გიორგი კორძახია</b><span>Unitty-ს CEO</span><ul class="host-tags"><li>12+ წელი ციფრულ ტრანსფორმაციაში</li><li>500+ დანერგვა</li></ul></div></div>
     </div>
     <form class="form rv" id="leadForm" novalidate aria-labelledby="formH">
       <div class="fbody" style="display:flex;flex-direction:column;gap:16px">
         <h3 class="h3" id="formH">დაჯავშნე ადგილი</h3>
-        <div class="field" id="fFmt"><span class="lbl" id="fmtL">ფორმატი <i>*</i></span>
-          <div class="seg wsf" role="radiogroup" aria-labelledby="fmtL">
-            <button type="button" role="radio" aria-checked="true" data-fmt="office">ოფისში · 499 ₾</button>
-            <button type="button" role="radio" aria-checked="false" data-fmt="online">ონლაინ · 299 ₾</button>
-          </div>
-        </div>
         <div class="field" id="fTrack"><label for="track">ვისთვის იძენთ <i>*</i></label><div class="input sel"><select id="track" name="track" required><option value="">აირჩიე</option><option value="Whole company / management">მთელი კომპანია / მენეჯმენტი</option><option value="Department / team">დეპარტამენტი / გუნდი</option><option value="One employee">ერთი თანამშრომელი</option></select></div><span class="err-msg">აირჩიე, ვინ დაესწრება.</span></div>
         <div class="f2">
           <div class="field" id="fName"><label for="name">სახელი და გვარი <i>*</i></label><div class="input"><input id="name" name="name" autocomplete="name" placeholder="სახელი და გვარი" required></div><span class="err-msg">შეიყვანე სახელი და გვარი.</span></div>
@@ -1295,9 +1293,9 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
           <div class="field" id="fPhone"><label for="phone">ტელეფონი <i>*</i></label><div class="input"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="+995 " placeholder="+995 5XX XX XX XX" required></div><span class="err-msg">შეიყვანე ნომერი, მაგ. +995 599 12 34 56. სხვა ქვეყნის ნომრისთვის შეცვალე კოდი.</span></div>
           <div class="field" id="fEmail"><label for="email">ელფოსტა <i>*</i></label><div class="input"><input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.ge" required></div><span class="err-msg">შეიყვანე სწორი ელფოსტა.</span></div>
         </div>
-        <div class="field" id="fUsers"><label for="users">ახლა რას იყენებ <em>(არასავალდებულო)</em></label><div class="input sel"><select id="users" name="users"><option value="">აირჩიე</option><option value="Excel / Sheets">Excel / Google Sheets</option><option value="Google Workspace / Microsoft 365">Google Workspace / Microsoft 365</option><option value="CRM / ERP">CRM / ERP სისტემა</option><option value="Mixed tools">ბევრ სხვადასხვა ინსტრუმენტს</option><option value="Nothing">ჯერ თითქმის არაფერს</option></select></div></div>
+        <div class="field" id="fFmt"><label for="fmt">ფორმატი <i>*</i></label><div class="input sel"><select id="fmt" name="fmt" required><option value="">აირჩიე ფორმატი</option><option value="online">ონლაინ (Google Meet) · 299 ₾ + დღგ</option><option value="office">ოფისში · 499 ₾ + დღგ</option></select></div><span class="err-msg">აირჩიე ფორმატი.</span></div>
         <input type="hidden" name="package" id="package"><input type="hidden" name="utm_source" id="utm">
-        <div class="sum" aria-live="polite"><span>გადასახდელი</span><b class="tnum" id="sumAmt">588.82 ₾</b><small id="sumNote">499 ₾ + 18% დღგ</small></div>
+        <div class="sum" aria-live="polite"><span>გადასახდელი</span><b class="tnum" id="sumAmt">—</b><small id="sumNote">აირჩიე ფორმატი</small></div>
         <p class="send-err" role="alert">რეგისტრაცია ვერ მოხერხდა. სცადე ხელახლა ან დაგვირეკე: +995 32 205 50 60.</p>
         <button class="btn btn-primary" type="submit">ადგილის დაჯავშნა და გადახდა <span class="arr" aria-hidden="true">→</span></button>
         <p class="consent">ფორმის გაგზავნით ვეთანხმები შპს „იუნითის“ (unitty.io) მიერ ჩემი მონაცემების დამუშავებას კომუნიკაციისა და პირდაპირი მარკეტინგის მიზნით. თანხმობის გაუქმება ან მონაცემების გასწორება/წაშლა შესაძლებელია ნებისმიერ დროს: digital@unitty.io.</p>
@@ -1474,9 +1472,9 @@ if($('#compare')) once($('#compare'),'in'); if($('#steps')) once($('#steps'),'in
 
 /* WORKSHOP (v1): format (office/online) synced across hero, format cards and form; price incl. 18% VAT */
 const WS={office:{net:499,label:'ოფისში'},online:{net:299,label:'ონლაინ'}}, VALUE=3250, VAT=0.18;
-const WS_STATE={fmt:'office'};
+const WS_STATE={fmt:''};
 const gel=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾';
-function setFmt(f,src){ if(!WS[f]) return; WS_STATE.fmt=f; const p=WS[f];
+function setFmt(f,src){ if(!WS[f]) return; WS_STATE.fmt=f; const p=WS[f]; const fs=$('#fmt'); if(fs&&fs.value!==f) fs.value=f; $('#fFmt')&&$('#fFmt').classList.remove('bad');
   $$('.wsf button').forEach(b=>{ const on=b.dataset.fmt===f; b.setAttribute('aria-checked',on); b.tabIndex=on?0:-1; });
   $$('[data-price]').forEach(el=>el.textContent=p.net+' ₾'); $$('[data-times]').forEach(el=>el.textContent=Math.floor(VALUE/p.net)+'-ჯერ');
   $('#sumAmt').textContent=gel(p.net*(1+VAT)); $('#sumNote').textContent=p.net+' ₾ + 18% დღგ';
@@ -1484,13 +1482,14 @@ function setFmt(f,src){ if(!WS[f]) return; WS_STATE.fmt=f; const p=WS[f];
   if(src) try{ window.UnittyTracking&&UnittyTracking.event('ws_format_'+f,{src}); }catch(_){} }
 $$('.wsf').forEach(g=>{ const bs=$$('button',g); bs.forEach((b,i)=>{ b.addEventListener('click',()=>setFmt(b.dataset.fmt,'toggle'));
   b.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight'||e.key==='ArrowDown') j=(i+1)%bs.length; if(e.key==='ArrowLeft'||e.key==='ArrowUp') j=(i-1+bs.length)%bs.length; if(j!==null){ e.preventDefault(); bs[j].click(); bs[j].focus(); } }); }); });
-$$('.fmt2 .pick').forEach(b=>b.addEventListener('click',()=>{ setFmt(b.closest('.plan').dataset.plan,'card'); (innerWidth<900?$('#leadForm'):$('#lead')).scrollIntoView({behavior:RM.matches?'auto':'smooth'}); setTimeout(()=>$('#track').focus({preventScroll:true}),RM.matches?0:700); }));
+$$('.fmt2 .pick').forEach(b=>b.addEventListener('click',()=>{ setFmt(b.closest('.plan').dataset.plan,'card'); (innerWidth<900?$('#leadForm'):$('#lead')).scrollIntoView({behavior:RM.matches?'auto':'smooth'}); setTimeout(()=>$('#name').focus({preventScroll:true}),RM.matches?0:700); }));
+$('#fmt').addEventListener('change',e=>{ if(e.target.value) setFmt(e.target.value,'select'); else { WS_STATE.fmt=''; $('#sumAmt').textContent='—'; $('#sumNote').textContent='აირჩიე ფორმატი'; } });
 
 /* practice tracks (tabs) */
 const trks=$$('.trk');
 function selTrk(t,focus){ trks.forEach(x=>{ const on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; $('#'+x.getAttribute('aria-controls')).hidden=!on; }); if(focus) t.focus(); }
 trks.forEach((t,i)=>{ t.addEventListener('click',()=>selTrk(t)); t.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight') j=(i+1)%trks.length; if(e.key==='ArrowLeft') j=(i-1+trks.length)%trks.length; if(j!==null){ e.preventDefault(); selTrk(trks[j],true); } }); });
-const fmtQ=new URLSearchParams(location.search).get('format'); setFmt(fmtQ==='online'?'online':'office');
+const fmtQ=new URLSearchParams(location.search).get('format'); if(fmtQ==='online'||fmtQ==='office') setFmt(fmtQ);
 $('#utm').value=new URLSearchParams(location.search).get('utm_source')||'direct';
 const wsRef=()=>'WS-'+String(Math.floor(100000+Math.random()*900000));
 
@@ -1503,7 +1502,7 @@ const geoDigits=()=>{ let d=phone.value.replace(/\D/g,''); if(d.startsWith('995'
 phone.addEventListener('focus',()=>{ if(!phone.value.trim()) phone.value='+995 '; });
 phone.addEventListener('input',()=>{ $('#fPhone').classList.toggle('intl',intl()); if(!phone.value.trim()) return; if(intl()){ phone.value=phone.value.replace(/[^\d+ ]/g,'').slice(0,20); return; } if(/^\s*\+?\s*9?9?\s*$/.test(phone.value)) return; const d=geoDigits().slice(0,9); phone.value='+995 '+[d.slice(0,3),d.slice(3,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); });
 const phoneFull=()=>intl()?'+'+phone.value.replace(/\D/g,''):'+995'+geoDigits();
-const rules={fName:()=>$('#name').value.trim().length>=2,fPhone:()=>intl()?/^\d{8,15}$/.test(phone.value.replace(/\D/g,'')):/^5\d{8}$|^[23]\d{8}$/.test(geoDigits()),fEmail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()),fCompany:()=>$('#company').value.trim().length>=3,fTrack:()=>$('#track').value!==''};
+const rules={fName:()=>$('#name').value.trim().length>=2,fPhone:()=>intl()?/^\d{8,15}$/.test(phone.value.replace(/\D/g,'')):/^5\d{8}$|^[23]\d{8}$/.test(geoDigits()),fEmail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()),fCompany:()=>$('#company').value.trim().length>=3,fTrack:()=>$('#track').value!=='',fFmt:()=>!!WS[$('#fmt').value]};
 Object.keys(rules).forEach(id=>{ const f=$('#'+id); const inp=$('input,select',f); inp.addEventListener('blur',()=>{ if(inp.value) f.classList.toggle('bad',!rules[id]()); }); ['input','change'].forEach(t=>inp.addEventListener(t,()=>{ if(f.classList.contains('bad')) f.classList.toggle('bad',!rules[id]()); })); });
 form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Object.keys(rules).forEach(id=>{ const ok=rules[id](); $('#'+id).classList.toggle('bad',!ok); if(!ok&&!first) first=$('#'+id+' input, #'+id+' select'); }); if(first){ first.focus(); if(window.UnittyTracking) window.UnittyTracking.event('form_invalid',{}); return; }
   /* real submission (workshop.unitty.io): same /api/lead endpoint, attribution and thank-you flow as every Unitty landing */
@@ -1511,7 +1510,7 @@ form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Ob
   const Tr=window.UnittyTracking, pkg=WS_STATE.fmt, ref=wsRef(), track=$('#track').value, net=WS[pkg].net;
   const attribution=Tr?Tr.getAttribution():{landing_version:'workshop',submission_url:location.href};
   const event_id=Tr?Tr.newEventId():String(Date.now());
-  const users=$('#users').value, nowuse=''; const sel=['Workshop: 2027 Tech Blueprint (22-23 Dec 2026, 11:00)','Format: '+pkg+' ('+net+' GEL + VAT = '+(net*1.18).toFixed(2)+' GEL)','For: '+track,'Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
+  const users='', nowuse=''; const sel=['Workshop: 2027 Tech Blueprint (22-23 Dec 2026, 11:00)','Format: '+pkg+' ('+net+' GEL + VAT = '+(net*1.18).toFixed(2)+' GEL)','For: '+track,'Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
   /* crm-v95: no "where did you hear" question; Lead Source comes from UTM / click id / referrer, else Direct */
   const heardFrom=detectSource(attribution);
   const payload={ fullName:$('#name').value.trim(), phone:phoneFull(), email:$('#email').value.trim(), company:$('#company').value.trim(), heardFrom,
