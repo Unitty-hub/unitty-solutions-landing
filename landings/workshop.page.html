@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- workshop.unitty.io: built on the banks/crm designer page (banks-v15, workplace v1 CSS layer) on 2026-11-24 as an independent landing with its own tracking.
      Registration -> /api/lead -> /workshop/pay/ (bank transfer, no thank-you page). Source: landings/workshop.page.html (Georgian only). -->
-<title>2027 წლის პროდუქტიულობის ბლუპრინტი | Unitty</title>
-<meta name="description" content="2027 წლის პროდუქტიულობის ბლუპრინტი: 2 შეხვედრა (22 და 23 დეკემბერი, 11:00) - გავარჩევთ თქვენს ციფრულ ინფრასტრუქტურას, გაგაცნობთ სიახლეებს და ერთად დავგეგმავთ 2027 წელს. ონლაინ 299 ₾, ოფისში 499 ₾ + დღგ.">
+<title>2027 წლის Tech Blueprint | Unitty</title>
+<meta name="description" content="2027 წლის Tech Blueprint: გაგაცნობთ ახალ ტექნოლოგიებს და ერთად დავგეგმავთ 2027 წელს - რა დავტოვოთ, რა შევცვალოთ, სად დავზოგოთ და სად დავაინვესტიროთ. საახალწლო შეთავაზება: 299 ₾ 3,250 ₾-ის ნაცვლად.">
 <meta name="unitty-landing" content="workshop">
 <meta name="unitty-version" content="{{VERSION}}">
 <link rel="canonical" href="https://workshop.unitty.io/">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unitty">
 <meta property="og:url" content="https://workshop.unitty.io/">
-<meta property="og:title" content="2027 წლის პროდუქტიულობის ბლუპრინტი | Unitty">
-<meta property="og:description" content="2027 წლის პროდუქტიულობის ბლუპრინტი: 2 შეხვედრა (22 და 23 დეკემბერი, 11:00) - გავარჩევთ თქვენს ციფრულ ინფრასტრუქტურას, გაგაცნობთ სიახლეებს და ერთად დავგეგმავთ 2027 წელს. ონლაინ 299 ₾, ოფისში 499 ₾ + დღგ.">
+<meta property="og:title" content="2027 წლის Tech Blueprint | Unitty">
+<meta property="og:description" content="2027 წლის Tech Blueprint: გაგაცნობთ ახალ ტექნოლოგიებს და ერთად დავგეგმავთ 2027 წელს - რა დავტოვოთ, რა შევცვალოთ, სად დავზოგოთ და სად დავაინვესტიროთ. საახალწლო შეთავაზება: 299 ₾ 3,250 ₾-ის ნაცვლად.">
 <meta property="og:image" content="https://workshop.unitty.io/og/workshop.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2027 წლის პროდუქტიულობის ბლუპრინტი | Unitty">
-<meta name="twitter:description" content="2027 წლის პროდუქტიულობის ბლუპრინტი: 2 შეხვედრა (22 და 23 დეკემბერი, 11:00) - გავარჩევთ თქვენს ციფრულ ინფრასტრუქტურას, გაგაცნობთ სიახლეებს და ერთად დავგეგმავთ 2027 წელს. ონლაინ 299 ₾, ოფისში 499 ₾ + დღგ.">
+<meta name="twitter:title" content="2027 წლის Tech Blueprint | Unitty">
+<meta name="twitter:description" content="2027 წლის Tech Blueprint: გაგაცნობთ ახალ ტექნოლოგიებს და ერთად დავგეგმავთ 2027 წელს - რა დავტოვოთ, რა შევცვალოთ, სად დავზოგოთ და სად დავაინვესტიროთ. საახალწლო შეთავაზება: 299 ₾ 3,250 ₾-ის ნაცვლად.">
 <meta name="twitter:image" content="https://workshop.unitty.io/og/workshop.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
@@ -1042,6 +1042,47 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 .urg .cd small{display:block;font:500 14px var(--f-body);color:var(--mute)}
 .team-note{max-width:860px;margin-top:12px;font-size:15px;color:var(--dim)}
 .team-note b{color:var(--fg)}
+
+/* ---- v3 (2026-12-07): minimal, mobile-first ---- */
+.hero-c .h1{font-size:clamp(36px,8vw,104px)}
+.hero-c .h1 .mark{white-space:nowrap}
+.trust-in .stat{flex:1 1 0}
+#value .sec-head{text-align:center;margin-inline:auto}
+.offer{max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.offer-price{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+.offer-price b{font:900 clamp(56px,12vw,88px)/1 var(--f-display);color:var(--lime)}
+.offer-price s{font:700 22px var(--f-mono);color:var(--mute);text-decoration-color:var(--danger);text-decoration-thickness:2px}
+.offer small{font-size:14px;color:var(--dim)}
+/* blueprint diagram */
+.fd{position:relative;max-width:980px;margin:0 auto;border:1px solid var(--line-2);border-radius:var(--r-card);overflow:hidden;background:var(--surface)}
+.fd-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);font:500 14px var(--f-mono);color:var(--dim)}
+.fd-bar i{width:10px;height:10px;border-radius:50%;background:var(--surface-3);flex:none}
+.fd-bar span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-bar em{margin-left:auto;font-style:normal;color:var(--mute);flex:none}
+.fd-canvas{position:relative;padding:22px 14px 18px;background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:18px 18px}
+@media(min-width:900px){.fd-canvas{padding:34px 40px 28px}}
+.fd-root{position:relative;z-index:1;margin:0 auto 22px;width:max-content;max-width:100%;padding:10px 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);font:700 15px var(--f-body);text-align:center}
+.fd-root small{display:block;font:500 14px var(--f-mono);color:var(--mute)}
+.fd-cols{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:0 6px;align-items:center;margin-bottom:10px}
+@media(min-width:900px){.fd-cols{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);gap:0 10px}}
+.fd-h{font:600 14px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.fd-h.r{color:var(--danger)} .fd-h.g{color:var(--lime)}
+.fd-dep{position:relative;margin-top:14px}
+.fd-dep>b{display:block;font:700 14px var(--f-body);color:var(--fg);margin:0 0 6px 2px}
+.fd-n{border-radius:12px;padding:10px 11px;font-size:14px;line-height:1.35;min-height:100%}
+.fd-n.r{border:1px solid rgba(255,107,107,.5);background:rgba(255,107,107,.08)}
+.fd-n.g{border:1px solid var(--lime-line);background:var(--lime-soft)}
+.fd-n strong{display:block;font-weight:600}
+.fd-n span{display:block;margin-top:3px;font:600 14px var(--f-mono)}
+.fd-n.r span{color:var(--danger)} .fd-n.g span{color:var(--lime)}
+.fd-ar{position:relative;height:2px;background:linear-gradient(90deg,var(--danger),var(--lime))}
+.fd-ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--lime);border-right:0}
+.fd-sum{position:relative;z-index:1;margin:22px auto 0;max-width:560px;display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:0 6px;align-items:center;padding:12px;border-radius:14px;border:1px dashed var(--line-2);background:var(--surface)}
+.fd-sum div{text-align:center;font-size:14px;color:var(--dim)}
+.fd-sum b{display:block;font:700 20px var(--f-mono)}
+.fd-sum .r b{color:var(--danger)} .fd-sum .g b{color:var(--lime)}
+.agenda li{grid-template-columns:minmax(0,1fr)}
+@media(max-width:520px){.meet-head{flex-wrap:wrap}.meet-date{margin-left:58px}}
 </style>
 </head>
 <body>
@@ -1049,9 +1090,6 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a href="#top" class="logo" aria-label="Unitty, გვერდის დასაწყისი"><svg class="logo-svg" width="88" height="27" viewBox="0 0 88 27" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="unitty"><path d="M10.7891 13.5109V4.00645H16.102V20.729H11.0286V17.6153H10.8544C10.4843 18.6387 9.85282 19.4516 8.96008 20.054C8.0746 20.6492 7.00403 20.9468 5.74839 20.9468C4.60887 20.9468 3.60726 20.6855 2.74355 20.1629C1.87984 19.6403 1.20847 18.9109 0.729435 17.9746C0.250403 17.031 0.00725806 15.9278 0 14.6649V4.00645H5.32379V13.6198C5.33105 14.527 5.57056 15.2419 6.04234 15.7645C6.51411 16.2871 7.15645 16.5484 7.96936 16.5484C8.49919 16.5484 8.9746 16.4323 9.39556 16.2C9.82379 15.9605 10.1613 15.6157 10.4081 15.1657C10.6621 14.7085 10.7891 14.1569 10.7891 13.5109Z" fill="#FFFFFF"/><path d="M24.8144 11.1919V20.729H19.4906V4.00645H24.5531V7.07661H24.7382C25.1084 6.05323 25.7398 5.25121 26.6326 4.67056C27.5253 4.08266 28.5886 3.78871 29.8225 3.78871C30.9983 3.78871 32.018 4.05363 32.8818 4.58347C33.7527 5.10605 34.4277 5.83911 34.9068 6.78266C35.393 7.71895 35.6326 8.81492 35.6253 10.0706V20.729H30.3015V11.1157C30.3088 10.1867 30.0729 9.46089 29.5939 8.9383C29.1221 8.41572 28.4652 8.15444 27.6233 8.15444C27.0644 8.15444 26.5709 8.27782 26.1426 8.5246C25.7217 8.76411 25.3951 9.10887 25.1628 9.55887C24.9378 10.0089 24.8217 10.5532 24.8144 11.1919Z" fill="#FFFFFF"/><path d="M55.9861 4.00645V7.92581L47.6466 8.02923V4.00645H55.9861ZM47.6466 0H52.9704V15.4706C52.9704 15.7972 53.0212 16.0621 53.1228 16.2653C53.2317 16.4613 53.3877 16.6028 53.591 16.6899C53.7942 16.7698 54.0373 16.8097 54.3204 16.8097C54.5236 16.8097 54.7377 16.7915 54.9627 16.7552C55.195 16.7117 55.3692 16.6754 55.4853 16.6464L56.291 20.4895C56.0369 20.5621 55.6777 20.6528 55.2131 20.7617C54.7559 20.8706 54.2079 20.9395 53.5692 20.9685C52.3208 21.0266 51.2502 20.8815 50.3575 20.5331C49.472 20.1774 48.7934 19.6258 48.3216 18.8782C47.8571 18.1306 47.6321 17.1907 47.6466 16.0585V0Z" fill="#FFFFFF"/><path d="M67.4171 4.00645V7.92581L59.2284 7.96957V3.98479L67.4171 4.00645ZM59.0775 0H64.4013V15.4706C64.4013 15.7972 64.4521 16.0621 64.5538 16.2653C64.6626 16.4613 64.8187 16.6028 65.0219 16.6899C65.2251 16.7698 65.4683 16.8097 65.7513 16.8097C65.9546 16.8097 66.1687 16.7915 66.3937 16.7552C66.6259 16.7117 66.8001 16.6754 66.9163 16.6464L67.7219 20.4895C67.4679 20.5621 67.1086 20.6528 66.6441 20.7617C66.1868 20.8706 65.6388 20.9395 65.0001 20.9685C63.7517 21.0266 62.6812 20.8815 61.7884 20.5331C60.903 20.1774 60.2243 19.6258 59.7525 18.8782C59.288 18.1306 59.063 17.1907 59.0775 16.0585V0Z" fill="#FFFFFF"/><path d="M74.6191 27C73.9804 27 73.378 26.9492 72.8119 26.8476C72.2457 26.7532 71.7595 26.6262 71.353 26.4665L72.5288 22.6016C73.0514 22.7758 73.5232 22.8774 73.9441 22.9065C74.3724 22.9355 74.7389 22.8665 75.0437 22.6996C75.3558 22.5399 75.5953 22.2532 75.7623 21.8395L75.9691 21.3387L70.0248 4.00645H75.599L78.68 15.9387H78.8542L81.9788 4.00645H87.5857L81.282 22.3294C80.9772 23.244 80.5453 24.0496 79.9865 24.7464C79.4349 25.4504 78.7199 26.002 77.8417 26.4012C76.9707 26.8004 75.8966 27 74.6191 27Z" fill="#FFFFFF"/><path d="M44.1949 8.33182V20.7475H39.1234V8.33182H44.1949Z" fill="#FFFFFF"/><circle cx="41.6591" cy="3.26028" r="3.26028" fill="#C1FD3A"/></svg></a>
-    <div class="nav-right">
-      <a class="btn btn-primary btn-sm nav-cta" href="#lead" data-cta="nav">დაჯავშნე ადგილი</a>
-    </div>
   </div>
 </header>
 
@@ -1059,28 +1097,14 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 <!-- 1. HERO -->
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-c">
-    <span class="eyebrow" data-hero><span class="dot" aria-hidden="true"></span>ვორქშოფი · 22 და 23 დეკემბერი · 11:00</span>
     <h1 class="display h1" id="h1" data-hero>
       <span class="ln">2027 წლის</span>
-      <span class="ln"><span class="mark">პროდუქტიულობის ბლუპრინტი<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="uline" d="M3 14 C 80 4, 200 4, 297 12"/></svg></span></span>
+      <span class="ln"><span class="mark">Tech Blueprint<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="uline" d="M3 14 C 80 4, 200 4, 297 12"/></svg></span></span>
     </h1>
-    <p class="lead" data-hero>2 შეხვედრაში გავარჩევთ, რა ციფრულ ინსტრუმენტებს იყენებს თქვენი კომპანია დღეს, გაგაცნობთ ახალ ტექნოლოგიებს და ერთად დავგეგმავთ 2027 წელს: რა დატოვოთ, რა შეცვალოთ, სად დაზოგოთ და სად ჩადოთ.</p>
-    <p class="hero-who" data-hero><b>ვინ ვართ:</b> Unitty მულტიპლატფორმული ბრენდია. 12+ წელია, საქართველოსა და საერთაშორისო ბაზრებზე ვნერგავთ ციფრულ ინსტრუმენტებს, ვართ წამყვანი პლატფორმების სერტიფიცირებული პარტნიორები და ყოველდღე ვხედავთ, რა მუშაობს ბიზნესში და რა არა.</p>
-    <div class="ws-price" data-hero>
-      <div class="seg wsf" role="radiogroup" aria-label="დასწრების ფორმატი">
-        <button type="button" role="radio" aria-checked="true" data-fmt="office">ოფისში</button>
-        <button type="button" role="radio" aria-checked="false" data-fmt="online">ონლაინ</button>
-      </div>
-      <div class="wp-row">
-        <div class="wp-was"><small>ცალკე რომ შეგეკვეთა</small><s class="tnum">3,250 ₾</s></div>
-        <div class="wp-now"><small>ვორქშოფზე</small><b class="tnum" data-price>499 ₾</b><span>+ დღგ</span></div>
-      </div>
-      <div class="wp-save"><span data-times>6-ჯერ</span> იაფად · notes.unitty.io-ს 100 წუთი საჩუქრად</div>
-    </div>
+    <p class="lead" data-hero>გაგაცნობთ ახალ ტექნოლოგიებს და ერთად დავგეგმავთ 2027 წელს: რა დავტოვოთ, რა შევცვალოთ, სად დავზოგოთ და სად დავაინვესტიროთ.</p>
     <div class="cta-row" data-hero>
       <a href="#lead" class="btn btn-primary btn-xl" data-cta="hero">დაჯავშნე ადგილი <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <ul class="micro" data-hero><li>2 შეხვედრა × 1.5 საათი</li><li>ონლაინ: ერთი გადახდა, მთელი გუნდი</li><li>ადგილები შეზღუდულია</li></ul>
   </div>
 </section>
 
@@ -1090,7 +1114,6 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     <div class="trust-in">
       <div class="stat"><span class="n"><span class="cnt" data-to="12">12</span><em>+</em></span><span class="l">წლიანი გამოცდილება</span></div>
       <div class="stat"><span class="n"><span class="cnt" data-to="500">500</span><em>+</em></span><span class="l">წარმატებული დანერგვა</span></div>
-      <div class="stat"><span class="n"><span class="cnt" data-to="100">100</span><em>+</em></span><span class="l">ინსტრუმენტი და ინტეგრაცია</span></div>
       
     </div>
     <div class="partners"><span class="lbl">პლატფორმები</span><div class="pmarq"><div class="ptrack"><img src="/logos/platforms/zoho.svg" alt="Zoho" decoding="async"><img src="/logos/platforms/pipedrive.svg" alt="Pipedrive" decoding="async"><img src="/logos/platforms/kommo.svg" alt="Kommo" decoding="async"><img src="/logos/platforms/monday.svg" alt="monday.com" decoding="async"><img src="/logos/platforms/bitrix24.svg" alt="Bitrix24" decoding="async"><img src="/logos/platforms/odoo.svg" alt="Odoo" decoding="async"><img src="/logos/platforms/claude.svg" alt="Claude" decoding="async"><img src="/logos/platforms/gemini.svg" alt="Gemini" decoding="async"><img src="/logos/platforms/zoho.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/pipedrive.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/kommo.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/monday.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/bitrix24.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/odoo.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/claude.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/gemini.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/zoho.svg" alt="Zoho" decoding="async"><img src="/logos/platforms/pipedrive.svg" alt="Pipedrive" decoding="async"><img src="/logos/platforms/kommo.svg" alt="Kommo" decoding="async"><img src="/logos/platforms/monday.svg" alt="monday.com" decoding="async"><img src="/logos/platforms/bitrix24.svg" alt="Bitrix24" decoding="async"><img src="/logos/platforms/odoo.svg" alt="Odoo" decoding="async"><img src="/logos/platforms/claude.svg" alt="Claude" decoding="async"><img src="/logos/platforms/gemini.svg" alt="Gemini" decoding="async"><img src="/logos/platforms/zoho.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/pipedrive.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/kommo.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/monday.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/bitrix24.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/odoo.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/claude.svg" alt="" aria-hidden="true" decoding="async"><img src="/logos/platforms/gemini.svg" alt="" aria-hidden="true" decoding="async"></div></div></div>
@@ -1098,35 +1121,33 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
   </div>
 </section>
 
-<!-- 2. BLUEPRINT PREVIEW -->
+<!-- 2. BLUEPRINT (what you get) -->
 <section class="sec" id="blueprint" style="background:var(--bg-2);border-block:1px solid var(--line)" aria-labelledby="bpH">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">ბლუპრინტის მონახაზი</span>
-      <h2 class="display h2" id="bpH">ასე ავაწყობთ თქვენს 2027 წელს</h2>
-      <p class="sec-sub">შეხვედრებზე ამ ლოგიკით გავივლით თითოეულ დეპარტამენტს: რას იყენებთ დღეს, სად იკარგება დრო და ფული, რა ინსტრუმენტი გამოიყენოთ 2027-ში და რა ეფექტს მოგცემთ.</p>
+      <h2 class="display h2" id="bpH">რას მიიღებთ შედეგად</h2>
+      <p class="sec-sub">დაგეგმე წელი ბაზრის ექსპერტებთან ერთად.</p>
     </div>
-    <div class="bp rv" role="table" aria-label="ბლუპრინტის მაგალითი">
-      <div class="bp-top"><b>2027 ბლუპრინტი · შპს „მაგალითი“</b><small>გამოგონილი კომპანია · 35 თანამშრომელი</small></div>
-      <div class="bp-head"><span>დეპარტამენტი</span><span>ახლა</span><span>პრობლემა</span><span>2027 გადაწყვეტა</span><span>ეფექტი</span></div>
-        <div class="bp-row"><span class="bp-dep">გაყიდვები</span><span class="bp-now" data-l="ახლა">Excel + WhatsApp</span><span class="bp-pain" data-l="პრობლემა">ლიდები იკარგება, follow-up ავიწყდებათ</span><span class="bp-new" data-l="2027">CRM + ჩატების ინტეგრაცია</span><span class="bp-eff inv">ინვესტიცია</span></div>
-        <div class="bp-row"><span class="bp-dep">მარკეტინგი</span><span class="bp-now" data-l="ახლა">4 ცალკე ხელსაწყო</span><span class="bp-pain" data-l="პრობლემა">დუბლირებული გამოწერები</span><span class="bp-new" data-l="2027">1 პლატფორმა ყველაფრისთვის</span><span class="bp-eff save">−1,800 ₾/წელი</span></div>
-        <div class="bp-row"><span class="bp-dep">ოპერაციები</span><span class="bp-now" data-l="ახლა">ზარები და ქაღალდი</span><span class="bp-pain" data-l="პრობლემა">სტატუსს ყოველ ჯერზე ხელით ამოწმებენ</span><span class="bp-new" data-l="2027">ავტომატური დავალებები და შეტყობინებები</span><span class="bp-eff save">−20 სთ/თვე</span></div>
-        <div class="bp-row"><span class="bp-dep">ფინანსები</span><span class="bp-now" data-l="ახლა">ბანკის ამონაწერი ხელით</span><span class="bp-pain" data-l="პრობლემა">შეცდომები, დაგვიანებული ანგარიშები</span><span class="bp-new" data-l="2027">ბანკი → სისტემა ავტომატურად</span><span class="bp-eff save">−15 სთ/თვე</span></div>
-        <div class="bp-row"><span class="bp-dep">მენეჯმენტი</span><span class="bp-now" data-l="ახლა">კვირის რეპორტი Excel-ში</span><span class="bp-pain" data-l="პრობლემა">გადაწყვეტილებები ძველ ციფრებზე</span><span class="bp-new" data-l="2027">ლაივ დაფა და AI ასისტენტი</span><span class="bp-eff inv">ინვესტიცია</span></div>
-      <div class="bp-sum">
-        <div><small>სად ვზოგავთ</small><b class="l">დუბლირებული გამოწერები და ხელით სამუშაო</b></div>
-        <div><small>სად ვაინვესტირებთ</small><b>გაყიდვები და მენეჯმენტის ანალიტიკა</b></div>
-        <div><small>Q1 2027 პრიორიტეტი</small><b>ლიდების ერთ სისტემაში თავმოყრა</b></div>
+    <figure class="fd rv" aria-label="2027 Tech Blueprint-ის ნიმუში: დეპარტამენტების მიხედვით ახლანდელი მდგომარეობა და 2027 წლის გადაწყვეტა">
+      <div class="fd-bar" aria-hidden="true"><i></i><i></i><i></i><span>2027 Tech Blueprint</span><em>მაგალითი</em></div>
+      <div class="fd-canvas">
+        <div class="fd-root">შპს „მაგალითი“<small>35 თანამშრომელი</small></div>
+        <div class="fd-cols" aria-hidden="true"><div class="fd-h r">ახლა</div><div></div><div class="fd-h g">2027</div></div>
+        <div class="fd-dep"><b>გაყიდვები</b><div class="fd-cols">
+          <div class="fd-n r"><strong>Excel + WhatsApp</strong><span>ლიდები იკარგება</span></div><div class="fd-ar" aria-hidden="true"></div>
+          <div class="fd-n g"><strong>CRM + ჩატები ერთად</strong><span>ყველა ლიდი სისტემაში</span></div></div></div>
+        <div class="fd-dep"><b>მარკეტინგი</b><div class="fd-cols">
+          <div class="fd-n r"><strong>4 ცალკე სერვისი</strong><span>610 ₾/თვე</span></div><div class="fd-ar" aria-hidden="true"></div>
+          <div class="fd-n g"><strong>1 პლატფორმა</strong><span>−45% ხარჯი</span></div></div></div>
+        <div class="fd-dep"><b>ოპერაციები</b><div class="fd-cols">
+          <div class="fd-n r"><strong>ქაღალდი და ზარები</strong><span>არ არის გაციფრულებული</span></div><div class="fd-ar" aria-hidden="true"></div>
+          <div class="fd-n g"><strong>ავტომატური დავალებები</strong><span>−20 სთ/თვე</span></div></div></div>
+        <div class="fd-dep"><b>ფინანსები</b><div class="fd-cols">
+          <div class="fd-n r"><strong>ამონაწერი ხელით</strong><span>15 სთ/თვე</span></div><div class="fd-ar" aria-hidden="true"></div>
+          <div class="fd-n g"><strong>ბანკი → სისტემა</strong><span>ავტომატურად</span></div></div></div>
+        <div class="fd-sum"><div class="r">ხარჯი<b>1,840 ₾</b>თვეში</div><div class="fd-ar" aria-hidden="true"></div><div class="g">ხარჯი<b>1,150 ₾</b>+ 40 სთ დაზოგილი</div></div>
       </div>
-    </div>
-    <p class="bp-note rv">მაგალითი გამოგონილია. თქვენი ბლუპრინტი თქვენს მოცემულობაზე აიწყობა.</p>
-    <div class="bp-out">
-      <div class="rv"><b>🔍 მკაფიო სურათი</b>რას აკეთებთ დღეს, რომელი ინსტრუმენტით და რამდენი გიჯდებათ</div>
-      <div class="rv"><b>💸 სად დაზოგოთ</b>ზედმეტი გამოწერები, დუბლირება და ხელით შესრულებული სამუშაო</div>
-      <div class="rv"><b>🚀 სად ჩადოთ</b>ინსტრუმენტები და AI, რომლებიც 2027-ში რეალურ შედეგს მოგცემთ</div>
-      <div class="rv"><b>🗺️ შემდეგი ნაბიჯები</b>პრიორიტეტები და გეგმა 2027 წლის პირველი კვარტლისთვის</div>
-    </div>
+    </figure>
   </div>
 </section>
 
@@ -1134,54 +1155,39 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 <section class="sec" id="program" aria-labelledby="progH">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">პროგრამა</span>
-      <h2 class="display h2" id="progH">2 შეხვედრა: ჯერ გავიაზრებთ, მერე დავგეგმავთ</h2>
-      <p class="sec-sub">პირველ დღეს ვარჩევთ არსებულ მოცემულობას და ვსაუბრობთ სიახლეებზე. მეორე დღე პრაქტიკაა: ერთად ვწერთ 2027 წლის გეგმას.</p>
+      <h2 class="display h2" id="progH">შეხვედრების განრიგი</h2>
+      <p class="sec-sub">შეხვედრების მიზანია, გაიაზროთ თქვენი მოცემულობა და შეარჩიოთ სწორი ინსტრუმენტები განვითარებისთვის.</p>
     </div>
     <div class="meet rv">
       <div class="meet-head"><span class="meet-n">1</span><div><b>სად ხართ დღეს და რა შეიცვალა</b><small>1.5 საათი · მოცემულობა და სიახლეები</small></div><span class="meet-date">22 დეკ · 11:00</span></div>
       <ol class="agenda">
-        <li><time>11:00–11:15</time><div><b>გაცნობა და მიზნები</b><small>რას ელოდებით 2027 წლისგან, რა უშლით ხელს დღეს</small></div></li>
-        <li><time>11:15–11:45</time><div><b>ციფრული ინფრასტრუქტურის რუკა</b><small>დეპარტამენტი → ინსტრუმენტი → ხარჯი: რას იყენებთ და რამდენად ეფექტიანად</small></div></li>
-        <li><time>11:45–12:15</time><div><b>რა შეიცვალა 2026-ში</b><small>AI ასისტენტები და აგენტები, ავტომატიზაცია, ახალი ინსტრუმენტები და ტრენდები</small></div></li>
-        <li><time>12:15–12:30</time><div><b>კითხვა-პასუხი და მომზადება</b><small>რა მოიფიქროთ და მოამზადოთ მეორე შეხვედრამდე</small></div></li>
+        <li><div><b>გაცნობა და მიზნები</b><small>რას ელოდებით 2027 წლისგან, რა უშლით ხელს დღეს</small></div></li>
+        <li><div><b>ციფრული ინფრასტრუქტურის რუკა</b><small>დეპარტამენტი → ინსტრუმენტი → ხარჯი: რას იყენებთ და რამდენად ეფექტიანად</small></div></li>
+        <li><div><b>რა შეიცვალა 2026-ში</b><small>AI ასისტენტები და აგენტები, ავტომატიზაცია, ახალი ინსტრუმენტები და ტრენდები</small></div></li>
+        <li><div><b>კითხვა-პასუხი და მომზადება</b><small>რა მოიფიქროთ და მოამზადოთ მეორე შეხვედრამდე</small></div></li>
       </ol>
     </div>
     <div class="meet rv">
       <div class="meet-head"><span class="meet-n">2</span><div><b>2027 წლის გეგმა · პრაქტიკა</b><small>1.5 საათი · ერთად ვწერთ ბლუპრინტს</small></div><span class="meet-date">23 დეკ · 11:00</span></div>
       <ol class="agenda">
-        <li><time>11:00–11:20</time><div><b>პირველი დღის დასკვნები</b><small>სად იკარგება დრო და ფული ყველაზე მეტად</small></div></li>
-        <li><time>11:20–12:00</time><div><b>დეპარტამენტების მიხედვით</b><small>გაყიდვები, მარკეტინგი, ოპერაციები, ფინანსები, მენეჯმენტი: რა გავაუმჯობესოთ და რით</small></div></li>
-        <li><time>12:00–12:20</time><div><b>ბიუჯეტი</b><small>სად შევამციროთ ხარჯი და სად ჩავდოთ</small></div></li>
-        <li><time>12:20–12:30</time><div><b>Q1 2027 სამოქმედო გეგმა</b><small>პირველი ნაბიჯები, პასუხისმგებლები და ვადები</small></div></li>
+        <li><div><b>პირველი დღის დასკვნები</b><small>სად იკარგება დრო და ფული ყველაზე მეტად</small></div></li>
+        <li><div><b>დეპარტამენტების მიხედვით</b><small>გაყიდვები, მარკეტინგი, ოპერაციები, ფინანსები, მენეჯმენტი: რა გავაუმჯობესოთ და რით</small></div></li>
+        <li><div><b>ბიუჯეტი</b><small>სად შევამციროთ ხარჯი და სად ჩავდოთ</small></div></li>
+        <li><div><b>Q1 2027 სამოქმედო გეგმა</b><small>პირველი ნაბიჯები, პასუხისმგებლები და ვადები</small></div></li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- 4. VALUE STACK -->
+<!-- 4. NEW YEAR OFFER -->
 <section class="sec" id="value" style="background:var(--bg-2);border-block:1px solid var(--line)" aria-labelledby="valH">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">რამდენი ღირს</span>
-      <h2 class="display h2" id="valH">3,250 ₾-ის ღირებულება - <span data-price>499 ₾</span>-ად</h2>
-      <p class="sec-sub">ინდივიდუალურ კონსულტაციად რომ შეგეკვეთათ, იგივე სამუშაო 3,250 ₾ დაგიჯდებოდათ. ჯგუფურ ფორმატში ბევრად ნაკლებს იხდით.</p>
+      <h2 class="display h2" id="valH">საახალწლო შეთავაზება</h2>
     </div>
-    <div class="stack rv">
-      <div class="st-row"><span class="st-ico" aria-hidden="true">🔍</span><div><b>ციფრული ინფრასტრუქტურის ანალიზი</b><small>რას იყენებს თითოეული დეპარტამენტი, რამდენად ეფექტიანად და რა ღირს</small></div><span class="st-val tnum">1,000 ₾</span></div>
-      <div class="st-row"><span class="st-ico" aria-hidden="true">🗺️</span><div><b>2027 ბლუპრინტის შემუშავება</b><small>ერთად ვგეგმავთ: რა შეიცვალოს, სად დაზოგოთ, სად ჩადოთ</small></div><span class="st-val tnum">1,250 ₾</span></div>
-      <div class="st-row"><span class="st-ico" aria-hidden="true">🧠</span><div><b>2 ექსპერტული შეხვედრა, 3 საათი</b><small>სიახლეები, AI და ინსტრუმენტები, რომლებსაც ბაზარზე ყოველდღე ვნერგავთ</small></div><span class="st-val tnum">750 ₾</span></div>
-      <div class="st-row"><span class="st-ico" aria-hidden="true">🎁</span><div><b>notes.unitty.io - 100 წუთი</b><small>საჩუქარი თითოეულ მონაწილე კომპანიას</small></div><span class="st-val tnum">250 ₾</span></div>
-      <div class="st-total">
-        <div><small>ჯამური ღირებულება</small><s class="tnum">3,250 ₾ + დღგ</s></div>
-        <div class="st-pay"><div><small>ოფისში</small><b class="tnum">499 ₾</b><span>+ დღგ</span></div><div><small>ონლაინ</small><b class="tnum">299 ₾</b><span>+ დღგ</span></div></div>
-      </div>
-    </div>
-    <p class="team-note rv">👥 <b>ონლაინ ერთი გადახდა = ერთი მოწყობილობა.</b> ეკრანთან რამდენი თანამშრომელიც გინდათ, იმდენი ისხდეს: მთელი გუნდი ან დეპარტამენტი ერთ ფასად.</p>
-    <div class="urg rv" aria-live="off">
-      <div><b>ადგილები შეზღუდულია</b><br><span style="font-size:14px;color:var(--dim)">დაწყებამდე, 22 დეკემბერი, 11:00</span></div>
-      <div class="cd" id="cd"><span><i data-cd="d">0</i><small>დღე</small></span><span><i data-cd="h">0</i><small>სთ</small></span><span><i data-cd="m">0</i><small>წთ</small></span></div>
-      <a href="#lead" class="btn btn-primary" data-cta="urgency">დაჯავშნე ადგილი <span class="arr" aria-hidden="true">→</span></a>
+    <div class="offer rv">
+      <div class="offer-price"><b class="tnum">299 ₾</b><s class="tnum">3,250 ₾</s></div>
+      <small>+ დღგ · ონლაინ დასწრება</small>
     </div>
   </div>
 </section>
@@ -1220,38 +1226,6 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
         <button class="btn btn-ghost pick" type="button">ონლაინ დავესწრებით</button>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- 6. WHO IT IS FOR -->
-<section class="sec" id="who" style="background:var(--bg-2);border-block:1px solid var(--line)" aria-labelledby="whoH">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2 class="display h2" id="whoH">ვისთვისაა ბლუპრინტი</h2>
-      <p class="sec-sub">ვორქშოფს კომპანია ყიდულობს: მთელი მენეჯმენტისთვის, ერთი დეპარტამენტისთვის ან ერთი თანამშრომლისთვის. ინვოისი კომპანიაზე გამოიწერება.</p>
-    </div>
-    <div class="apps">
-      <div class="app rv"><span class="app-ico" aria-hidden="true">🏢</span><h3>კომპანიის ხელმძღვანელებს</h3><p>ვინც 2027 წლის ბიუჯეტს და პრიორიტეტებს ახლა გეგმავს</p></div>
-      <div class="app rv"><span class="app-ico" aria-hidden="true">📊</span><h3>დეპარტამენტის ხელმძღვანელებს</h3><p>ვისაც გუნდის პროდუქტიულობის გაზრდა უნდა ახალ წელს</p></div>
-      <div class="app rv"><span class="app-ico" aria-hidden="true">👥</span><h3>გუნდებს</h3><p>რომლებიც ციფრულ ტრანსფორმაციას იწყებენ ან არსებულ სისტემებს ავითარებენ</p></div>
-      <div class="app rv"><span class="app-ico" aria-hidden="true">💡</span><h3>ინოვაციების მოყვარულებს</h3><p>ვისაც სურს გაიგოს, რა შეიცვალა ტექნოლოგიებში და როგორ გამოიყენოს</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. HOW REGISTRATION WORKS -->
-<section class="sec" id="how" aria-labelledby="howH">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2 class="display h2" id="howH">რეგისტრაცია სამ ნაბიჯად</h2>
-    </div>
-    <div class="steps" id="steps">
-      <div class="steps-line" aria-hidden="true"><i></i></div>
-      <div class="step" style="--i:0"><span class="num">1</span><span class="when">1 წუთი</span><h3 class="h3">რეგისტრაცია</h3><p>შეავსე ფორმა და აირჩიე ფორმატი: ოფისში ან ონლაინ.</p></div>
-      <div class="step" style="--i:1"><span class="num">2</span><span class="when">საბანკო გადარიცხვა</span><h3 class="h3">გადახდა</h3><p>მიიღებ რეკვიზიტებს და შენს კოდს დანიშნულებისთვის.</p></div>
-      <div class="step" style="--i:2"><span class="num">3</span><span class="when">დადასტურება</span><h3 class="h3">ადგილი შენია</h3><p>გადახდის დადასტურების შემდეგ მიიღებ მოსაწვევს 22 და 23 დეკემბრის შეხვედრებზე.</p></div>
-    </div>
-    <div class="steps-cta rv"><a href="#lead" class="btn btn-primary" data-cta="steps">დაჯავშნე ადგილი <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -1350,7 +1324,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <svg class="on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
       <span>ჩართე ხმა</span></button>
     </div>
-    <div class="vp-cap"><b>2027 ბლუპრინტი</b><span>Unitty</span></div>
+    <div class="vp-cap"><b>2027 Tech Blueprint</b><span>Unitty</span></div>
     <div class="vp-prog" aria-hidden="true"><i id="vpProg"></i></div>
   </div>
   <a href="#lead" class="vp-cta" data-cta="video">რეგისტრაცია</a>
@@ -1361,7 +1335,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io", "telephone": "+995322055060", "email": "digital@unitty.io"}, {"@type": "Course", "name": "2027 წლის პროდუქტიულობის ბლუპრინტი", "description": "2027 წლის პროდუქტიულობის ბლუპრინტი: 2 შეხვედრა (22 და 23 დეკემბერი, 11:00) - გავარჩევთ თქვენს ციფრულ ინფრასტრუქტურას, გაგაცნობთ სიახლეებს და ერთად დავგეგმავთ 2027 წელს. ონლაინ 299 ₾, ოფისში 499 ₾ + დღგ.", "inLanguage": "ka", "provider": {"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "blended", "startDate": "2026-12-22T11:00:00+04:00", "endDate": "2026-12-23T12:30:00+04:00"}, "offers": [{"@type": "Offer", "name": "ოფისში", "price": "499", "priceCurrency": "GEL"}, {"@type": "Offer", "name": "ონლაინ", "price": "299", "priceCurrency": "GEL"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "როდის და რამდენ ხანს გრძელდება?", "acceptedAnswer": {"@type": "Answer", "text": "2 შეხვედრაა: 22 და 23 დეკემბერს, ორივე დღეს 11:00-დან, თითო 1.5 საათი. მოსაწვევს გადახდის დადასტურების შემდეგ მიიღებთ ელფოსტით."}}, {"@type": "Question", "name": "რამდენ ადამიანს შეუძლია დასწრება?", "acceptedAnswer": {"@type": "Answer", "text": "ონლაინ ფორმატში ერთი გადახდა ნიშნავს ერთ მოწყობილობას: ეკრანთან რამდენი თანამშრომელიც გინდათ, იმდენი ისხდეს. ასე მთელი გუნდი ან დეპარტამენტი ერთ ფასად ესწრება."}}, {"@type": "Question", "name": "რა განსხვავებაა ოფისში და ონლაინ დასწრებას შორის?", "acceptedAnswer": {"@type": "Answer", "text": "პროგრამა ერთია. ოფისში ცოცხლად მუშაობთ ექსპერტთან და სხვა კომპანიებთან ერთად. ონლაინ იაფია, ჩაერთვებით ნებისმიერი ადგილიდან და მთელ გუნდს შეუძლია ერთი ეკრანიდან დასწრება."}}, {"@type": "Question", "name": "კონკრეტულ პლატფორმაზეა მიბმული?", "acceptedAnswer": {"@type": "Answer", "text": "არა. Unitty მულტიპლატფორმული ბრენდია: ვნერგავთ და ვიყენებთ სხვადასხვა ინსტრუმენტს, ამიტომ რეკომენდაციები თქვენს საჭიროებას ეფუძნება და არა ერთ კონკრეტულ სისტემას."}}, {"@type": "Question", "name": "რა შედეგით დავასრულებთ?", "acceptedAnswer": {"@type": "Answer", "text": "გეცოდინებათ, რას აკეთებთ დღეს და რამდენად ეფექტიანად, სად შეგიძლიათ დაზოგოთ, სად ღირს ინვესტიცია და რა ნაბიჯებით დაიწყოთ 2027 წელი. ბლუპრინტს შეხვედრებზე ერთად ვაწყობთ."}}, {"@type": "Question", "name": "რა უნდა მოვამზადოთ?", "acceptedAnswer": {"@type": "Answer", "text": "ჩამონათვალი, რა ინსტრუმენტებს იყენებს თითოეული დეპარტამენტი და, თუ იცით, რამდენი გიჯდებათ. რაც მეტი რეალური მაგალითი გექნებათ, მით უფრო ზუსტი იქნება გეგმა."}}, {"@type": "Question", "name": "რა საჩუქარს ვიღებთ?", "acceptedAnswer": {"@type": "Answer", "text": "ყველა მონაწილე კომპანია იღებს notes.unitty.io პლატფორმის 100 წუთს."}}, {"@type": "Question", "name": "როგორ გადავიხადო?", "acceptedAnswer": {"@type": "Answer", "text": "რეგისტრაციის შემდეგ გადახვალ გადახდის გვერდზე, სადაც ნახავ რეკვიზიტებს, თანხას და შენს უნიკალურ კოდს. გადარიცხვისას კოდი მიუთითე დანიშნულებაში - ასე სწრაფად დავადასტურებთ გადახდას."}}, {"@type": "Question", "name": "ინვოისს გამომიწერთ კომპანიაზე?", "acceptedAnswer": {"@type": "Answer", "text": "კი. ფასი მოცემულია დღგ-ს გარეშე; ინვოისს კომპანიის სახელზე გამოგიწერთ."}}, {"@type": "Question", "name": "ვორქშოფის შემდეგ თუ დაგვჭირდა დახმარება?", "acceptedAnswer": {"@type": "Answer", "text": "გეგმას თავად განახორციელებთ. თუ დანერგვაში, ინტეგრაციებში ან გუნდის ტრენინგში დახმარება დაგჭირდებათ, ცალკე შემოგთავაზებთ."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io", "telephone": "+995322055060", "email": "digital@unitty.io"}, {"@type": "Course", "name": "2027 წლის Tech Blueprint", "description": "2027 წლის Tech Blueprint: გაგაცნობთ ახალ ტექნოლოგიებს და ერთად დავგეგმავთ 2027 წელს - რა დავტოვოთ, რა შევცვალოთ, სად დავზოგოთ და სად დავაინვესტიროთ. საახალწლო შეთავაზება: 299 ₾ 3,250 ₾-ის ნაცვლად.", "inLanguage": "ka", "provider": {"@type": "Organization", "name": "Unitty", "url": "https://www.unitty.io"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "blended", "startDate": "2026-12-22T11:00:00+04:00", "endDate": "2026-12-23T12:30:00+04:00"}, "offers": [{"@type": "Offer", "name": "ოფისში", "price": "499", "priceCurrency": "GEL"}, {"@type": "Offer", "name": "ონლაინ", "price": "299", "priceCurrency": "GEL"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "როდის და რამდენ ხანს გრძელდება?", "acceptedAnswer": {"@type": "Answer", "text": "2 შეხვედრაა: 22 და 23 დეკემბერს, ორივე დღეს 11:00-დან, თითო 1.5 საათი. მოსაწვევს გადახდის დადასტურების შემდეგ მიიღებთ ელფოსტით."}}, {"@type": "Question", "name": "რამდენ ადამიანს შეუძლია დასწრება?", "acceptedAnswer": {"@type": "Answer", "text": "ონლაინ ფორმატში ერთი გადახდა ნიშნავს ერთ მოწყობილობას: ეკრანთან რამდენი თანამშრომელიც გინდათ, იმდენი ისხდეს. ასე მთელი გუნდი ან დეპარტამენტი ერთ ფასად ესწრება."}}, {"@type": "Question", "name": "რა განსხვავებაა ოფისში და ონლაინ დასწრებას შორის?", "acceptedAnswer": {"@type": "Answer", "text": "პროგრამა ერთია. ოფისში ცოცხლად მუშაობთ ექსპერტთან და სხვა კომპანიებთან ერთად. ონლაინ იაფია, ჩაერთვებით ნებისმიერი ადგილიდან და მთელ გუნდს შეუძლია ერთი ეკრანიდან დასწრება."}}, {"@type": "Question", "name": "კონკრეტულ პლატფორმაზეა მიბმული?", "acceptedAnswer": {"@type": "Answer", "text": "არა. Unitty მულტიპლატფორმული ბრენდია: ვნერგავთ და ვიყენებთ სხვადასხვა ინსტრუმენტს, ამიტომ რეკომენდაციები თქვენს საჭიროებას ეფუძნება და არა ერთ კონკრეტულ სისტემას."}}, {"@type": "Question", "name": "რა შედეგით დავასრულებთ?", "acceptedAnswer": {"@type": "Answer", "text": "გეცოდინებათ, რას აკეთებთ დღეს და რამდენად ეფექტიანად, სად შეგიძლიათ დაზოგოთ, სად ღირს ინვესტიცია და რა ნაბიჯებით დაიწყოთ 2027 წელი. ბლუპრინტს შეხვედრებზე ერთად ვაწყობთ."}}, {"@type": "Question", "name": "რა უნდა მოვამზადოთ?", "acceptedAnswer": {"@type": "Answer", "text": "ჩამონათვალი, რა ინსტრუმენტებს იყენებს თითოეული დეპარტამენტი და, თუ იცით, რამდენი გიჯდებათ. რაც მეტი რეალური მაგალითი გექნებათ, მით უფრო ზუსტი იქნება გეგმა."}}, {"@type": "Question", "name": "რა საჩუქარს ვიღებთ?", "acceptedAnswer": {"@type": "Answer", "text": "ყველა მონაწილე კომპანია იღებს notes.unitty.io პლატფორმის 100 წუთს."}}, {"@type": "Question", "name": "როგორ გადავიხადო?", "acceptedAnswer": {"@type": "Answer", "text": "რეგისტრაციის შემდეგ გადახვალ გადახდის გვერდზე, სადაც ნახავ რეკვიზიტებს, თანხას და შენს უნიკალურ კოდს. გადარიცხვისას კოდი მიუთითე დანიშნულებაში - ასე სწრაფად დავადასტურებთ გადახდას."}}, {"@type": "Question", "name": "ინვოისს გამომიწერთ კომპანიაზე?", "acceptedAnswer": {"@type": "Answer", "text": "კი. ფასი მოცემულია დღგ-ს გარეშე; ინვოისს კომპანიის სახელზე გამოგიწერთ."}}, {"@type": "Question", "name": "ვორქშოფის შემდეგ თუ დაგვჭირდა დახმარება?", "acceptedAnswer": {"@type": "Answer", "text": "გეგმას თავად განახორციელებთ. თუ დანერგვაში, ინტეგრაციებში ან გუნდის ტრენინგში დახმარება დაგჭირდებათ, ცალკე შემოგთავაზებთ."}}]}]}
 </script>
 
 <script>
@@ -1493,11 +1467,6 @@ $$('.wsf').forEach(g=>{ const bs=$$('button',g); bs.forEach((b,i)=>{ b.addEventL
   b.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight'||e.key==='ArrowDown') j=(i+1)%bs.length; if(e.key==='ArrowLeft'||e.key==='ArrowUp') j=(i-1+bs.length)%bs.length; if(j!==null){ e.preventDefault(); bs[j].click(); bs[j].focus(); } }); }); });
 $$('.fmt2 .pick').forEach(b=>b.addEventListener('click',()=>{ setFmt(b.closest('.plan').dataset.plan,'card'); (innerWidth<900?$('#leadForm'):$('#lead')).scrollIntoView({behavior:RM.matches?'auto':'smooth'}); setTimeout(()=>$('#track').focus({preventScroll:true}),RM.matches?0:700); }));
 
-/* v2: countdown to the first meeting (22 Dec 2026 11:00 Tbilisi) */
-(function(){ const T=Date.parse('2026-12-22T11:00:00+04:00'), box=document.getElementById('cd'); if(!box) return;
-  const put=(k,v)=>{ const el=box.querySelector('[data-cd="'+k+'"]'); if(el) el.textContent=v; };
-  function tick(){ let ms=Math.max(0,T-Date.now()); const d=Math.floor(ms/864e5); ms-=d*864e5; const h=Math.floor(ms/36e5); ms-=h*36e5; put('d',d); put('h',h); put('m',Math.floor(ms/6e4)); }
-  tick(); setInterval(tick,30000); })();
 /* practice tracks (tabs) */
 const trks=$$('.trk');
 function selTrk(t,focus){ trks.forEach(x=>{ const on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; $('#'+x.getAttribute('aria-controls')).hidden=!on; }); if(focus) t.focus(); }
@@ -1523,7 +1492,7 @@ form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Ob
   const Tr=window.UnittyTracking, pkg=WS_STATE.fmt, ref=wsRef(), track=$('#track').value, net=WS[pkg].net;
   const attribution=Tr?Tr.getAttribution():{landing_version:'workshop',submission_url:location.href};
   const event_id=Tr?Tr.newEventId():String(Date.now());
-  const users=$('#users').value, nowuse=''; const sel=['Workshop: 2027 Productivity Blueprint (22-23 Dec 2026, 11:00)','Format: '+pkg+' ('+net+' GEL + VAT = '+(net*1.18).toFixed(2)+' GEL)','For: '+track,'Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
+  const users=$('#users').value, nowuse=''; const sel=['Workshop: 2027 Tech Blueprint (22-23 Dec 2026, 11:00)','Format: '+pkg+' ('+net+' GEL + VAT = '+(net*1.18).toFixed(2)+' GEL)','For: '+track,'Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
   /* crm-v95: no "where did you hear" question; Lead Source comes from UTM / click id / referrer, else Direct */
   const heardFrom=detectSource(attribution);
   const payload={ fullName:$('#name').value.trim(), phone:phoneFull(), email:$('#email').value.trim(), company:$('#company').value.trim(), heardFrom,
