@@ -8,7 +8,7 @@
 <title>გადახდა · 2027 Tech Blueprint | Unitty</title>
 <meta name="description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta name="unitty-landing" content="workshop">
-<meta name="unitty-version" content="v7-2026-12-07">
+<meta name="unitty-version" content="v13-2026-12-07">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unitty">
@@ -1086,14 +1086,14 @@ try{ localStorage.removeItem('unitty-lang'); }catch(e){}
 const q=new URLSearchParams(location.search);
 const FMT={office:{net:499,label:'ოფისში (თბილისი)'},online:{net:299,label:'ონლაინ (Google Meet)'}};
 const TRK={'Marketing & Sales':'მარკეტინგი და გაყიდვები','Operations':'საოპერაციო მიმართულება','Finance & Analytics':'ფინანსები და ანალიტიკა'};
-const f=FMT[q.get('f')]?q.get('f'):'office', p=FMT[f];
+const f=FMT[q.get('f')]?q.get('f'):'office', p=FMT[f]; const n=Math.min(3,Math.max(1,parseInt(q.get('n'),10)||1)), tot=+(p.net*(1+0.75*(n-1))).toFixed(2); /* v13: extra attendee -25% */
 const ref=/^WS-\d{6}$/.test(q.get('ref')||'')?q.get('ref'):'', lid=/^\d{6,25}$/.test(q.get('lid')||'')?q.get('lid'):'';
 const name=(q.get('name')||'').slice(0,40);
 console.info('>>> ws pay view', {f, ref, lid:!!lid});
 if(name) $('#pName').textContent=', '+name;
 $('#pFmt').textContent=p.label;
-$('#pAmt').textContent=(p.net).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾';
-$('#pAmtNote').textContent='დღგ-ს ჩათვლით'; /* v7: prices include VAT */
+$('#pAmt').textContent=(tot).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾';
+$('#pAmtNote').textContent=n+' მონაწილე · დღგ-ს ჩათვლით'; /* v7: prices include VAT */
 $('#pRef').textContent='ვორქშოფი '+(ref||'- კოდი ელფოსტით მოგივა');
 const ready=PAY.accounts.length && PAY.accounts.every(a=>!/XX/.test(a.iban));
 if(ready){
