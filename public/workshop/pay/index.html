@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- workshop.unitty.io: built on the banks/crm designer page (banks-v15, workplace v1 CSS layer) on 2026-11-24 as an independent landing with its own tracking.
      Registration -> /api/lead -> /workshop/pay/ (bank transfer, no thank-you page). Source: landings/workshop.page.html (Georgian only). -->
-<title>გადახდა · 2027 Tech Blueprint | Unitty</title>
+<title>გადახდა · Workshop: 2027 წლის გაციფრულების გეგმა | Unitty</title>
 <meta name="description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta name="unitty-landing" content="workshop">
-<meta name="unitty-version" content="v13-2026-12-07">
+<meta name="unitty-version" content="v14-2026-12-07">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unitty">
 <meta property="og:url" content="https://workshop.unitty.io/">
-<meta property="og:title" content="გადახდა · 2027 Tech Blueprint | Unitty">
+<meta property="og:title" content="გადახდა · Workshop: 2027 წლის გაციფრულების გეგმა | Unitty">
 <meta property="og:description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta property="og:image" content="https://workshop.unitty.io/og/workshop.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="გადახდა · 2027 Tech Blueprint | Unitty">
+<meta name="twitter:title" content="გადახდა · Workshop: 2027 წლის გაციფრულების გეგმა | Unitty">
 <meta name="twitter:description" content="ვადგენთ 2027 წლის გაციფრულების გეგმას შენი ბიზნესისთვის. ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta name="twitter:image" content="https://workshop.unitty.io/og/workshop.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1041,7 +1041,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     </div>
     <div class="pay-grid">
       <div class="pay-card">
-        <div class="pc-row"><span>ვორქშოფი</span><b>2027 Tech Blueprint · 22 და 23 დეკემბერი, 11:00</b></div>
+        <div class="pc-row"><span>ვორქშოფი</span><b>Workshop: 2027 წლის გაციფრულების გეგმა · 22 დეკემბერი, 11:00–16:00</b></div>
         <div class="pc-row"><span>ფორმატი</span><b id="pFmt">ოფისში</b></div>
                 <div class="pc-amt"><span>გადასახდელი</span><b class="tnum" id="pAmt">499.00 ₾</b><small id="pAmtNote">დღგ-ს ჩათვლით</small></div>
         <div class="pc-ref"><span>დანიშნულება (აუცილებლად მიუთითე)</span><div class="copy"><code id="pRef">ვორქშოფი WS-000000</code><button type="button" class="cp" data-copy="pRef">კოპირება</button></div></div>
@@ -1060,7 +1060,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     </div>
     <div class="pay-done">
       <button class="btn btn-primary btn-xl" type="button" id="paidBtn">გადავიხადე <span class="arr" aria-hidden="true">→</span></button>
-      <p class="pay-ok" id="paidOk" role="status" hidden>მადლობა! გადახდას დავადასტურებთ და 22 და 23 დეკემბრის შეხვედრების მოსაწვევს ელფოსტით გამოგიგზავნით.</p>
+      <p class="pay-ok" id="paidOk" role="status" hidden>მადლობა! გადახდას დავადასტურებთ და 22 დეკემბრის ვორქშოფის მოსაწვევს ელფოსტით გამოგიგზავნით.</p>
       <p class="pay-err" id="paidErr" role="alert" hidden>შეტყობინება ვერ გაიგზავნა. არაფერი უშავს - გადახდას ბანკის ამონაწერით ვნახავთ.</p>
       <ul class="micro"><li>ინვოისი კომპანიაზე: digital@unitty.io</li><li>კითხვები: +995 32 205 50 60</li></ul>
     </div>
@@ -1086,7 +1086,7 @@ try{ localStorage.removeItem('unitty-lang'); }catch(e){}
 const q=new URLSearchParams(location.search);
 const FMT={office:{net:499,label:'ოფისში (თბილისი)'},online:{net:299,label:'ონლაინ (Google Meet)'}};
 const TRK={'Marketing & Sales':'მარკეტინგი და გაყიდვები','Operations':'საოპერაციო მიმართულება','Finance & Analytics':'ფინანსები და ანალიტიკა'};
-const f=FMT[q.get('f')]?q.get('f'):'office', p=FMT[f]; const n=Math.min(3,Math.max(1,parseInt(q.get('n'),10)||1)), tot=+(p.net*(1+0.75*(n-1))).toFixed(2); /* v13: extra attendee -25% */
+const f=FMT[q.get('f')]?q.get('f'):'office', p=FMT[f]; const n=Math.min(5,Math.max(1,parseInt(q.get('n'),10)||1)), tot=+(p.net*(1+0.75*(n-1))).toFixed(2); /* v13: extra attendee -25% */
 const ref=/^WS-\d{6}$/.test(q.get('ref')||'')?q.get('ref'):'', lid=/^\d{6,25}$/.test(q.get('lid')||'')?q.get('lid'):'';
 const name=(q.get('name')||'').slice(0,40);
 console.info('>>> ws pay view', {f, ref, lid:!!lid});
