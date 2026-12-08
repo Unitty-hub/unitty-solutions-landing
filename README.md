@@ -91,3 +91,36 @@ One Cloudflare Pages project serves every landing. `functions/_middleware.js` ma
 - `landings/pains.html` holds the "Sound familiar?" cards (manager, 28, owner, excel, chats); `landings/pains.i18n.json` their KA/EN/RU texts plus the hero variants.
 - Each landing picks its cards with `"pains": [...]` in its JSON (start.json for the start page). Re-run `python3 tools/build_landings.py`.
 - Hero headline follows the ad: `?hero=excel` or any `utm_content` containing `manager`, `28`, `owner`, `excel` or `chats` as a word (e.g. `meta_excel_v1`). Works for every source. Tagged in Clarity as `hero_variant` and written to the Lead description.
+
+## Card payments with Cartu Bank (workshop, added 2026-12-08)
+
+Flow: workshop form -> `POST /api/pay/start` (price worked out on the server, registration saved in D1) -> Cartu's card page
+(cards + Google Pay) -> `/workshop/pay/result/`. The Zoho CRM lead is created **only after** the payment result:
+
+| Result | When | Zoho |
+|---|---|---|
+| Paid | Cartu orderStatus 2 | lead (Payment: PAID) + Zoho Books invoice, marked paid, not emailed |
+| Failed | orderStatus 3/4/6 | lead (Payment: FAILED); "try again" on the result page adds a note to the same lead |
+| Not completed | still unpaid after 1 hour | lead (Payment: NOT COMPLETED), via the sweep |
+
+Cartu tells us through its callback (`/api/pay/callback`) and the visitor's return (`/api/pay/status`). Neither is trusted:
+both ask Cartu (`getOrderStatusExtended.do`) and only one of them creates the lead. Code: `lib/pay.js`, `functions/api/pay/*`.
+The Meta/LinkedIn Lead events fire on the result page with the same event_id as the server-side Conversions API.
+
+Cloudflare Pages settings (Preview first; Production after Cartu approves the live merchant):
+
+| Name | Type | Value |
+|---|---|---|
+| `CARTU_API_BASE` | plain | UAT `https://cartubank.uat.radarpayment.online/payment/rest`, live host from Cartu |
+| `CARTU_API_USER` | plain | API login (UAT `monetto-api`) |
+| `CARTU_API_PASSWORD` | secret | API password |
+| `PAY_SWEEP_KEY` | secret | long random string, same as in the cron worker |
+| `ZOHO_BOOKS_ORG_ID` | plain | Zoho Books organization id (unset = no invoice, a CRM note says so) |
+| `ZOHO_BOOKS_REFRESH_TOKEN` | secret | Self Client token, scopes `ZohoBooks.contacts.ALL,ZohoBooks.invoices.ALL,ZohoBooks.customerpayments.CREATE` |
+| `ZOHO_BOOKS_TAX_ID` | plain, optional | VAT 18% tax id (prices include VAT) |
+| `ZOHO_BOOKS_ITEM_ID`, `ZOHO_BOOKS_ACCOUNT_ID` | plain, optional | invoice item, deposit account |
+| `PAY_DB` | D1 binding | database `unitty-payments`; the table is created on first use |
+
+Cron worker for abandoned payments: `workers/pay-sweep/` (cron `*/15 * * * *`, vars `SITE_URL`, `PAY_SWEEP_KEY`).
+Each `/api/pay/start` also runs a small sweep, so it works without the worker, just less on time.
+The old bank-transfer page `/workshop/pay/` and `/api/workshop-paid` are no longer linked from the form.

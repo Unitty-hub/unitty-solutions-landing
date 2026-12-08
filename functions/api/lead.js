@@ -46,10 +46,13 @@
 //   Workshop_Payment_Status ("Pending"); set it only after those fields exist in Zoho.
 //
 // v68 (2026-11-24, creator chat, approved by Giorgi): Service for creator.unitty.io = "Creator".
+//
+// v70 (2026-12-08, Cartu card payments, Giorgi): steps 2-5 moved into the exported createZohoLead(), which
+//   functions/api/pay/* call once the card payment result is known. /api/lead itself behaves as before.
 
 const ZOHO_API_VERSION = "v6";
 const META_GRAPH_VERSION = "v21.0";
-const LEAD_JS_VERSION = "v69-2026-12-08";
+const LEAD_JS_VERSION = "v70-2026-12-08";
 const MAX_FIELD_RETRIES = 3;
 
 // landing -> Zoho Leads.Service (multi-select picklist values, confirmed 2026-10-29)
@@ -115,12 +118,29 @@ export async function onRequestPost(context) {
   const landing = detectLanding(body, attr);
   const service = SERVICE_BY_LANDING[landing] || SERVICE_BY_LANDING.start;
   const leadSource = mapLeadSource(body.heardFrom);
-  const mobile = normalizeMobile(body.phone);
   console.log(">>> lead received", JSON.stringify({
     lead_js: LEAD_JS_VERSION, landing, service, version: attr.landing_version, utm,
     heardFrom: body.heardFrom, leadSource, title: body.title || "", fbclid: !!attr.fbclid, eid: body.event_id,
     geo: `${server.country}/${server.city}`,
   }));
+
+  // 2-5. Zoho lead (+ Meta CAPI) - shared with the card payment flow (functions/api/pay/*)
+  const out = await createZohoLead(env, (p) => context.waitUntil(p), body, server);
+  if (!out.ok) return json({ ok: false, error: out.error, zoho: out.zoho }, out.status || 502);
+  return json({ ok: true, lead_id: out.lead_id });
+}
+
+// v70 (2026-12-08): the Zoho lead creation is exported, so the Cartu card payment flow can create the lead
+// only after the payment result is known. opts.paymentStatus ("Paid" / "Failed" / "Not completed") goes to
+// Workshop_Payment_Status (when WORKSHOP_FIELDS = "1"); the payment lines themselves come in
+// body.selected_solutions. Returns { ok, lead_id } or { ok: false, status, error, zoho }.
+export async function createZohoLead(env, waitUntil, body, server, opts = {}) {
+  const attr = body.attribution || {};
+  const utm = attr.utm || {};
+  const landing = detectLanding(body, attr);
+  const service = SERVICE_BY_LANDING[landing] || SERVICE_BY_LANDING.start;
+  const leadSource = mapLeadSource(body.heardFrom);
+  const mobile = normalizeMobile(body.phone);
 
   // 2. Refresh Zoho access token
   let accessToken;
@@ -128,7 +148,7 @@ export async function onRequestPost(context) {
     accessToken = await refreshZohoToken(env);
   } catch (err) {
     console.log("*** zoho auth failed", err.message);
-    return json({ ok: false, error: "Zoho auth failed: " + err.message }, 500);
+    return { ok: false, status: 500, error: "Zoho auth failed: " + err.message };
   }
 
   // 3. Map payload -> Zoho Lead (Unitty CRM field API names, confirmed 2026-10-26)
@@ -183,7 +203,7 @@ export async function onRequestPost(context) {
     lead.Workshop_Ref = clip(ws.ref, 50);
     lead.Workshop_Format = ws.format === "online" ? "Online" : "Office";
     lead.Workshop_Track = clip(ws.track, 100);
-    lead.Workshop_Payment_Status = "Pending";
+    lead.Workshop_Payment_Status = opts.paymentStatus || "Pending";
   }
   if (ws) console.log("--- workshop registration", JSON.stringify({ ref: ws.ref, format: ws.format, track: ws.track, fields: env.WORKSHOP_FIELDS === "1" }));
 
@@ -222,11 +242,7 @@ export async function onRequestPost(context) {
 
   if (!zohoRes.ok || zohoBody?.data?.[0]?.status !== "success") {
     console.error("*** Zoho error:", JSON.stringify(zohoBody));
-    return json({
-      ok: false,
-      error: "Zoho rejected the lead",
-      zoho: zohoBody,
-    }, 502);
+    return { ok: false, status: 502, error: "Zoho rejected the lead", zoho: zohoBody };
   }
 
   const leadId = zohoBody.data[0].details.id;
@@ -234,18 +250,18 @@ export async function onRequestPost(context) {
 
   // 5. Meta Conversions API - runs after the response, never blocks or fails the lead
   if (env.META_CAPI_TOKEN && body.event_id) {
-    context.waitUntil(
+    waitUntil(
       sendMetaLead(env, body, attr, server, leadId, leadSource).catch((e) => console.log("*** meta capi failed", e.message))
     );
   }
 
   console.log("<<< done", leadId);
-  return json({ ok: true, lead_id: leadId });
+  return { ok: true, lead_id: leadId };
 }
 
 // ---------- Helpers ----------
 
-async function refreshZohoToken(env) {
+export async function refreshZohoToken(env) {
   const url = new URL(`${env.ZOHO_ACCOUNTS_DOMAIN}/oauth/v2/token`);
   url.searchParams.set("refresh_token", env.ZOHO_REFRESH_TOKEN);
   url.searchParams.set("client_id", env.ZOHO_CLIENT_ID);

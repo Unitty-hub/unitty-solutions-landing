@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- workshop.unitty.io: built on the banks/crm designer page (banks-v15, workplace v1 CSS layer) on 2026-11-24 as an independent landing with its own tracking.
-     Registration -> /api/lead -> /workshop/pay/ (bank transfer, no thank-you page). Source: landings/workshop.page.html (Georgian only). -->
+     Registration -> /api/pay/start -> Cartu card page -> /workshop/pay/result/ (v35: card payment, lead created after the result). Source: landings/workshop.page.html (Georgian only). -->
 <title>გაციფრულების და AI ავტომატიზაციის ვორქშოფი ტოპ მენეჯერებისთვის | Unitty</title>
 <meta name="description" content="გაციფრულების და AI ავტომატიზაციის ვორქშოფი ტოპ მენეჯერებისთვის. 22 დეკემბერი, 11:00–16:00. საახალწლო −50%: ოფისში 499 ₾, ონლაინ 299 ₾.">
 <meta name="unitty-landing" content="workshop">
-<meta name="unitty-version" content="v34-2026-12-08">
+<meta name="unitty-version" content="v35-2026-12-08">
 <link rel="canonical" href="https://workshop.unitty.io/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -33,7 +33,7 @@
 <link rel="preload" href="/fonts/TBCContracticaCAPS-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/TBCContractica-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/tracking.js?v=v34-2026-12-08" defer></script>
+<script src="/tracking.js?v=v35-2026-12-08" defer></script>
 <style>
 /* self-hosted brand fonts (same files as every Unitty landing) */
 @font-face{font-family:'Unitty Head';font-weight:700 900;font-style:normal;font-display:swap;src:url('/fonts/TBCContracticaCAPS-Black.woff2') format('woff2')}
@@ -1736,7 +1736,6 @@ function selTrk(t,focus){ trks.forEach(x=>{ const on=x===t; x.setAttribute('aria
 trks.forEach((t,i)=>{ t.addEventListener('click',()=>selTrk(t)); t.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight') j=(i+1)%trks.length; if(e.key==='ArrowLeft') j=(i-1+trks.length)%trks.length; if(j!==null){ e.preventDefault(); selTrk(trks[j],true); } }); });
 const fmtQ=new URLSearchParams(location.search).get('format'); if(fmtQ==='online'||fmtQ==='office') setFmt(fmtQ);
 $('#utm').value=new URLSearchParams(location.search).get('utm_source')||'direct';
-const wsRef=()=>'WS-'+String(Math.floor(100000+Math.random()*900000));
 
 /* FORM */
 const form=$('#leadForm');
@@ -1750,28 +1749,26 @@ const phoneFull=()=>intl()?'+'+phone.value.replace(/\D/g,''):'+995'+geoDigits();
 const rules={fName:()=>$('#name').value.trim().length>=2,fPhone:()=>intl()?/^\d{8,15}$/.test(phone.value.replace(/\D/g,'')):/^5\d{8}$|^[23]\d{8}$/.test(geoDigits()),fEmail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()),fCompany:()=>$('#company').value.trim().length>=3,fTitle:()=>$('#title').value.trim().length>=2,fFmt:()=>!!WS[$('#fmt').value]};
 Object.keys(rules).forEach(id=>{ const f=$('#'+id); const inp=$('input,select',f); inp.addEventListener('blur',()=>{ if(inp.value) f.classList.toggle('bad',!rules[id]()); }); ['input','change'].forEach(t=>inp.addEventListener(t,()=>{ if(f.classList.contains('bad')) f.classList.toggle('bad',!rules[id]()); })); });
 form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Object.keys(rules).forEach(id=>{ const ok=rules[id](); $('#'+id).classList.toggle('bad',!ok); if(!ok&&!first) first=$('#'+id+' input, #'+id+' select'); }); if(first){ first.focus(); if(window.UnittyTracking) window.UnittyTracking.event('form_invalid',{}); return; }
-  /* real submission (workshop.unitty.io): same /api/lead endpoint, attribution and thank-you flow as every Unitty landing */
+  /* v35 (2026-12-08): card payment with Cartu Bank. The form goes to /api/pay/start (price is worked out on the server),
+     then the visitor pays on Cartu's card page and comes back to /workshop/pay/result/. The Zoho lead is created on the
+     server only once the payment result is known; the Meta/LinkedIn Lead events fire on the result page. */
   const btn=$('button[type=submit]',form), btnTxt=btn.innerHTML; btn.disabled=true; btn.textContent=T('იგზავნება…'); form.classList.remove('err');
-  const Tr=window.UnittyTracking, pkg=WS_STATE.fmt, ref=wsRef(), track=$('#track').value, net=WS[pkg].net, qty=Math.min(3,Math.max(1,+($('#qty')&&$('#qty').value||1))), total=+(net*(1+0.75*(qty-1))).toFixed(2);
+  const Tr=window.UnittyTracking, pkg=WS_STATE.fmt, track=$('#track').value, qty=Math.min(3,Math.max(1,+($('#qty')&&$('#qty').value||1)));
   const attribution=Tr?Tr.getAttribution():{landing_version:'workshop',submission_url:location.href};
   const event_id=Tr?Tr.newEventId():String(Date.now());
-  const users='', nowuse=''; const sel=['Workshop: Digitalization & AI automation for top managers (22 Dec 2026, 11:00-16:00)','Format: '+pkg+' ('+net+' GEL incl. VAT)','Attendees: '+qty+' (total '+total+' GEL)','Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
   /* crm-v95: no "where did you hear" question; Lead Source comes from UTM / click id / referrer, else Direct */
   const heardFrom=detectSource(attribution);
   const payload={ fullName:$('#name').value.trim(), phone:phoneFull(), email:$('#email').value.trim(), company:$('#company').value.trim(), title:$('#title').value.trim(), heardFrom,
-    package:pkg, workshop:{ref,format:pkg,track,net_gel:net,attendees:qty,total_gel:total}, lang:LANG, selected_solutions:sel.join(' | '), event_id, hero_variant:'workshop-v1', attribution };
-  console.info('>>> lead submit', { pkg, qty, title:payload.title, lang:LANG, eid:event_id });
+    workshop:{format:pkg,track,attendees:qty}, lang:LANG, event_id, hero_variant:'workshop-v1', attribution };
+  console.info('>>> pay start', { pkg, qty, lang:LANG, eid:event_id });
   try{
-    const res=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const res=await fetch('/api/pay/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const out=await res.json().catch(()=>({}));
-    if(!res.ok||!out.ok||!out.lead_id) throw new Error('lead not created: HTTP '+res.status+' '+(out.error||''));
-    console.info('<<< lead created', out.lead_id);
-    /* v65 (shared): Meta Lead fires only here, once Zoho confirmed the lead; thank-you no longer fires it */
-    if(Tr) Tr.event('form_submitted',{lead_source:heardFrom,package:pkg||'',users:users||'',track,format:pkg});
-    if(Tr&&Tr.leadCreated) await Tr.leadCreated(event_id,{lead_id:out.lead_id,lead_source:heardFrom});
-    const qs=new URLSearchParams({name:payload.fullName.split(/\s+/)[0]||'', v:(Tr&&Tr.version)||'workshop', eid:event_id, ref, f:pkg, n:qty, t:track, lid:out.lead_id});
-    location.href='/workshop/pay/?'+qs.toString();
-  }catch(err){ console.error('*** lead submit failed', err); btn.disabled=false; btn.innerHTML=btnTxt; form.classList.add('err'); if(Tr) Tr.event('form_submit_failed',{}); }
+    if(!res.ok||!out.ok||!out.formUrl) throw new Error('payment not started: HTTP '+res.status+' '+(out.error||''));
+    console.info('<<< cartu order', out.ref);
+    if(Tr) Tr.event('form_submitted',{lead_source:heardFrom,package:pkg||'',track,format:pkg,step:'to_card_payment'});
+    setTimeout(()=>{ location.href=out.formUrl; },250);
+  }catch(err){ console.error('*** pay start failed', err); btn.disabled=false; btn.innerHTML=btnTxt; form.classList.add('err'); if(Tr) Tr.event('form_submit_failed',{}); }
 });
 
 /* CTA clicks -> Clarity/Meta via tracking.js */

@@ -1,0 +1,11 @@
+# Optional: deploy from the command line with `npx wrangler deploy` in this folder,
+# then set the secret with `npx wrangler secret put PAY_SWEEP_KEY`.
+name = "unitty-pay-sweep"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+SITE_URL = "https://workshop.unitty.io"
+
+[triggers]
+crons = ["*/15 * * * *"]
