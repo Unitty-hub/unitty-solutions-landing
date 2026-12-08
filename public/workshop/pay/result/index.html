@@ -1075,7 +1075,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
       <div class="pc-row"><span>ფორმატი</span><b id="sFmt">-</b></div>
       <div class="pc-row"><span>მონაწილეები</span><b id="sQty">1</b></div>
       <div class="pc-amt"><span>თანხა</span><b class="tnum" id="sAmt">-</b><small>დღგ-ს ჩათვლით</small></div>
-      <div class="pc-row"><span>კოდი</span><b class="tnum" id="sRef">-</b></div>
+      <div class="pc-row"><span id="sRefL">კოდი</span><b class="tnum" id="sRef">-</b></div>
     </div>
     <div class="pay-done">
       <button class="btn btn-primary btn-xl" type="button" id="retryBtn" hidden>სცადე თავიდან <span class="arr" aria-hidden="true">→</span></button>
@@ -1098,7 +1098,7 @@ const FMT={office:'ოფისში (თბილისი)',online:'ონლ
 const ev=(n,d)=>{ try{ window.UnittyTracking&&UnittyTracking.event(n,d||{}); }catch(_){} };
 const show=id=>{ ['stWait','stPaid','stFailed','stPending','stUnknown'].forEach(x=>$('#'+x).hidden=x!==id); };
 function fill(o){ $('#sumCard').hidden=false; $('#sFmt').textContent=FMT[o.format]||'-'; $('#sQty').textContent=o.attendees||1;
-  $('#sAmt').textContent=Number(o.amount||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾'; $('#sRef').textContent=o.ref||ref; }
+  $('#sAmt').textContent=Number(o.amount||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₾'; if(o.invoice_number){ $('#sRefL').textContent='ინვოისი'; $('#sRef').textContent=o.invoice_number; } else $('#sRef').textContent=o.ref||ref; }
 let leadFired=false;
 async function lead(o){ if(leadFired||!o.lead||!o.event_id) return; leadFired=true;
   /* same event_id as the server-side Conversions API -> Meta counts it once (tracking.js keeps it to once per tab) */
