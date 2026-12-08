@@ -75,7 +75,9 @@ export async function onRequestPost(context) {
     // the registration stays saved: the sweep turns it into a "Payment not completed" lead after an hour
     console.log("*** cartu register failed", ref, e.message);
     await db.prepare("UPDATE pay_orders SET note = ?, updated_at = ? WHERE ref = ?").bind(String(e.message).slice(0, 500), Date.now(), ref).run();
-    return json({ ok: false, error: "Payment could not be started", ref }, 502);
+    // Cartu's own error code/message (no secrets) helps to see a setup problem from the browser console
+    const c = e.cartu || {};
+    return json({ ok: false, error: "Payment could not be started", ref, cartu: { errorCode: c.errorCode, errorMessage: c.errorMessage || String(e.message).slice(0, 200) } }, 502);
   }
   await db.prepare("UPDATE pay_orders SET cartu_order_id = ?, updated_at = ? WHERE ref = ?").bind(order.orderId, Date.now(), ref).run();
   console.log("+++ cartu order", ref, order.orderId);
