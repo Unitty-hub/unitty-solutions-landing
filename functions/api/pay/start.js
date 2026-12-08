@@ -28,6 +28,15 @@ export async function onRequestPost(context) {
   if (!price) bad.push("workshop.format");
   if (bad.length) return json({ ok: false, error: "Invalid fields: " + bad.join(", ") }, 400);
 
+  // TEST ONLY: env PAY_TEST_AMOUNT_GEL (e.g. "1") charges that amount instead of the real price.
+  // Delete the variable and redeploy to go back to real prices. The lead and invoice say "TEST PRICE".
+  const testGel = Number(env.PAY_TEST_AMOUNT_GEL || 0);
+  if (testGel > 0) {
+    price.test = true;
+    price.totalTetri = Math.round(testGel * 100);
+    console.log("--- TEST PRICE", price.totalTetri);
+  }
+
   const server = serverInfo(request);
   if (!server.userAgent && body.attribution) server.userAgent = body.attribution.user_agent || "";
   const ref = newRef();
@@ -46,6 +55,7 @@ export async function onRequestPost(context) {
     `Attendees: ${price.attendees} (total ${price.total.toFixed(2)} GEL)`,
   ];
   if (track) selection.push(`Track: ${track}`);
+  if (price.test) selection.push(`TEST PRICE: charged ${(price.totalTetri / 100).toFixed(2)} GEL instead of ${price.total.toFixed(2)} GEL`);
   const payload = JSON.stringify({ body: leadBody, server, price, selection, v: PAY_VERSION });
 
   // 2. save, then create the Cartu order

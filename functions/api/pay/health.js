@@ -15,5 +15,5 @@ export async function onRequestGet({ env }) {
     try { await ensureSchema(env.PAY_DB); db = "ok"; } catch (e) { db = "error: " + e.message; }
   }
   const cartuHost = env.CARTU_API_BASE ? new URL(env.CARTU_API_BASE).host : null;   // host only, not secret
-  return json({ version: PAY_VERSION, PAY_DB: db, cartu_host: cartuHost, settings });
+  return json({ version: PAY_VERSION, PAY_DB: db, cartu_host: cartuHost, test_amount_gel: env.PAY_TEST_AMOUNT_GEL || null, settings });
 }
