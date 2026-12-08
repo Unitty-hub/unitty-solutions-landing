@@ -1355,6 +1355,10 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 .hero-c .h1 .ai{color:var(--lime)}
 @media(min-width:760px){.hero-c .h1{font-size:clamp(34px,4.4vw,66px)}.hero-c .h1 .ln{white-space:nowrap}}
 @media(max-width:759px){.hero-c .h1{font-size:7.2vw}.hero-c .h1 .ln{white-space:normal}.hero-c .h1 .mark{white-space:nowrap}}
+
+/* ---- v29 ---- */
+.form-head{display:flex;flex-direction:column;gap:6px}
+.form-when{margin:0;font:500 15px var(--f-body);color:var(--lime)}
 </style>
 </head>
 <body>
@@ -1370,8 +1374,8 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-c">
     <h1 class="display h1" id="h1" data-hero>
-      <span class="ln">გაციფრულების და <span class="ai">AI</span></span>
-      <span class="ln"><span class="mark">ავტომატიზაციის<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="uline" d="M3 14 C 80 4, 200 4, 297 12"/></svg></span> ვორქშოფი</span>
+      <span class="ln">გაციფრულების და AI</span>
+      <span class="ln">ავტომატიზაციის <span class="mark">ვორქშოფი<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="uline" d="M3 14 C 80 4, 200 4, 297 12"/></svg></span></span>
       <span class="ln sub">ტოპ მენეჯერებისთვის</span>
     </h1>
     <p class="lead" data-hero>ისწავლი პრაქტიკულად და თან წაიღებ შენს ინდუსტრიაზე მორგებულ ინსტრუმენტებს და გეგმას, გუნდის პროდუქტიულობის გასაზრდელად</p>
@@ -1497,7 +1501,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
     </div>
     <form class="form rv" id="leadForm" novalidate aria-labelledby="formH">
       <div class="fbody" style="display:flex;flex-direction:column;gap:16px">
-        <h3 class="h3" id="formH">ვორქშოფზე დასწრება</h3>
+        <div class="form-head"><h3 class="h3" id="formH">ვორქშოფზე დასწრება</h3><p class="form-when">📅 22 დეკემბერი · ⏱ 11:00–16:00</p></div>
         <input type="hidden" id="track" name="track" value="">
         <div class="f2">
           <div class="field" id="fName"><label for="name">სახელი და გვარი <i>*</i></label><div class="input"><input id="name" name="name" autocomplete="name" placeholder="სახელი და გვარი" required></div><span class="err-msg">შეიყვანე სახელი და გვარი.</span></div>
