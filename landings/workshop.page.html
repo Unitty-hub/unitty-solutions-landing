@@ -982,6 +982,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
 .fmt2{max-width:860px}
 @media(min-width:768px){.plans.fmt2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .price .amt s{font-size:.5em}
+.qty-note{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--lime)}
 .sum{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;background:var(--lime-soft);border:1px solid var(--lime-line);border-radius:var(--r-ui);padding:12px 14px}
 .sum span{font-size:14px;color:var(--dim)}
 .sum b{font:700 22px var(--f-mono);color:var(--lime)}
@@ -1511,8 +1512,9 @@ input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px
           <div class="field" id="fPhone"><label for="phone">ტელეფონი <i>*</i></label><div class="input"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="+995 " placeholder="+995 5XX XX XX XX" required></div><span class="err-msg">შეიყვანე ნომერი, მაგ. +995 599 12 34 56. სხვა ქვეყნის ნომრისთვის შეცვალე კოდი.</span></div>
           <div class="field" id="fEmail"><label for="email">ელფოსტა <i>*</i></label><div class="input"><input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.ge" required></div><span class="err-msg">შეიყვანე სწორი ელფოსტა.</span></div>
         </div>
+        <div class="field" id="fTitle"><label for="title">პოზიცია <i>*</i></label><div class="input"><input id="title" name="title" autocomplete="organization-title" placeholder="მაგ. დირექტორი, COO" maxlength="100" required></div><span class="err-msg">მიუთითე შენი პოზიცია კომპანიაში.</span></div>
         <div class="field" id="fFmt"><label for="fmt">ფორმატი <i>*</i></label><div class="input sel"><select id="fmt" name="fmt" required><option value="">აირჩიე ფორმატი</option><option value="office">ოფისში (თბილისი) · 499 ₾</option><option value="online">ონლაინ (Google Meet) · 299 ₾</option></select></div><span class="err-msg">აირჩიე ფორმატი.</span></div>
-        <div class="field" id="fQty"><label for="qty">მონაწილეები</label><div class="input sel"><select id="qty" name="qty"><option value="1">1 მონაწილე</option><option value="2">2 მონაწილე (მე-2-ზე −25%)</option><option value="3">3 მონაწილე (დამატებითებზე −25%)</option><option value="4">4 მონაწილე (დამატებითებზე −25%)</option><option value="5">5 მონაწილე (დამატებითებზე −25%)</option></select></div></div>
+        <div class="field" id="fQty"><label for="qty">მონაწილეები</label><div class="input sel"><select id="qty" name="qty"><option value="1">1 მონაწილე</option><option value="2">2 მონაწილე (მე-2-ზე −25%)</option><option value="3">3 მონაწილე (დამატებითებზე −25%)</option><option value="4">4 მონაწილე (დამატებითებზე −25%)</option><option value="5">5 მონაწილე (დამატებითებზე −25%)</option></select></div><p class="qty-note" id="qtyNote" aria-live="polite" hidden>გადახდის შემდეგ დაგიკავშირდებით მონაწილეების დასარეგისტრირებლად</p></div>
         <input type="hidden" name="package" id="package"><input type="hidden" name="utm_source" id="utm">
         <div class="sum" id="fSum" aria-live="polite" hidden><span>ჯამი</span><b class="tnum" id="sumAmt">—</b><small id="sumNote"></small></div>
         <p class="send-err" role="alert">რეგისტრაცია ვერ მოხერხდა. სცადე ხელახლა ან დაგვირეკე: +995 32 205 50 60.</p>
@@ -1704,7 +1706,8 @@ $$('.wsf').forEach(g=>{ const bs=$$('button',g); bs.forEach((b,i)=>{ b.addEventL
   b.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight'||e.key==='ArrowDown') j=(i+1)%bs.length; if(e.key==='ArrowLeft'||e.key==='ArrowUp') j=(i-1+bs.length)%bs.length; if(j!==null){ e.preventDefault(); bs[j].click(); bs[j].focus(); } }); }); });
 $$('.fmt2 .plan').forEach(b=>b.addEventListener('click',()=>{ setFmt(b.dataset.plan,'card'); (innerWidth<900?$('#leadForm'):$('#lead')).scrollIntoView({behavior:RM.matches?'auto':'smooth'}); setTimeout(()=>$('#name').focus({preventScroll:true}),RM.matches?0:700); }));
 $('#fmt').addEventListener('change',e=>{ if(e.target.value) setFmt(e.target.value,'select'); else { WS_STATE.fmt=''; updSum(); } });
-$('#qty')&&$('#qty').addEventListener('change',updSum);
+const qtyNote=()=>{ const n=+($('#qty')&&$('#qty').value||1), el=$('#qtyNote'); if(el) el.hidden=n<2; };
+$('#qty')&&$('#qty').addEventListener('change',()=>{ updSum(); qtyNote(); console.info('--- qty', $('#qty').value); });
 /* v13: whole format card picks the format */
 $$('.fx-card').forEach(c=>{ const go=()=>{ setFmt(c.dataset.plan,'card'); (innerWidth<900?$('#leadForm'):$('#lead')).scrollIntoView({behavior:RM.matches?'auto':'smooth'}); setTimeout(()=>$('#name').focus({preventScroll:true}),RM.matches?0:700); };
   c.addEventListener('click',go); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
@@ -1743,7 +1746,7 @@ const geoDigits=()=>{ let d=phone.value.replace(/\D/g,''); if(d.startsWith('995'
 phone.addEventListener('focus',()=>{ if(!phone.value.trim()) phone.value='+995 '; });
 phone.addEventListener('input',()=>{ $('#fPhone').classList.toggle('intl',intl()); if(!phone.value.trim()) return; if(intl()){ phone.value=phone.value.replace(/[^\d+ ]/g,'').slice(0,20); return; } if(/^\s*\+?\s*9?9?\s*$/.test(phone.value)) return; const d=geoDigits().slice(0,9); phone.value='+995 '+[d.slice(0,3),d.slice(3,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); });
 const phoneFull=()=>intl()?'+'+phone.value.replace(/\D/g,''):'+995'+geoDigits();
-const rules={fName:()=>$('#name').value.trim().length>=2,fPhone:()=>intl()?/^\d{8,15}$/.test(phone.value.replace(/\D/g,'')):/^5\d{8}$|^[23]\d{8}$/.test(geoDigits()),fEmail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()),fCompany:()=>$('#company').value.trim().length>=3,fFmt:()=>!!WS[$('#fmt').value]};
+const rules={fName:()=>$('#name').value.trim().length>=2,fPhone:()=>intl()?/^\d{8,15}$/.test(phone.value.replace(/\D/g,'')):/^5\d{8}$|^[23]\d{8}$/.test(geoDigits()),fEmail:()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()),fCompany:()=>$('#company').value.trim().length>=3,fTitle:()=>$('#title').value.trim().length>=2,fFmt:()=>!!WS[$('#fmt').value]};
 Object.keys(rules).forEach(id=>{ const f=$('#'+id); const inp=$('input,select',f); inp.addEventListener('blur',()=>{ if(inp.value) f.classList.toggle('bad',!rules[id]()); }); ['input','change'].forEach(t=>inp.addEventListener(t,()=>{ if(f.classList.contains('bad')) f.classList.toggle('bad',!rules[id]()); })); });
 form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Object.keys(rules).forEach(id=>{ const ok=rules[id](); $('#'+id).classList.toggle('bad',!ok); if(!ok&&!first) first=$('#'+id+' input, #'+id+' select'); }); if(first){ first.focus(); if(window.UnittyTracking) window.UnittyTracking.event('form_invalid',{}); return; }
   /* real submission (workshop.unitty.io): same /api/lead endpoint, attribution and thank-you flow as every Unitty landing */
@@ -1751,12 +1754,12 @@ form.addEventListener('submit',async e=>{ e.preventDefault(); let first=null; Ob
   const Tr=window.UnittyTracking, pkg=WS_STATE.fmt, ref=wsRef(), track=$('#track').value, net=WS[pkg].net, qty=+($('#qty')&&$('#qty').value||1), total=+(net*(1+0.75*(qty-1))).toFixed(2);
   const attribution=Tr?Tr.getAttribution():{landing_version:'workshop',submission_url:location.href};
   const event_id=Tr?Tr.newEventId():String(Date.now());
-  const users='', nowuse=''; const sel=['Workshop: 2027 digitalization plan (22 Dec 2026, 11:00-16:00)','Format: '+pkg+' ('+net+' GEL incl. VAT)','Attendees: '+qty+' (total '+total+' GEL)','Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
+  const users='', nowuse=''; const sel=['Workshop: Digitalization & AI automation for top managers (22 Dec 2026, 11:00-16:00)','Format: '+pkg+' ('+net+' GEL incl. VAT)','Attendees: '+qty+' (total '+total+' GEL)','Payment ref: '+ref,'Payment: PENDING (bank transfer)']; if(users) sel.push('Now uses: '+users);
   /* crm-v95: no "where did you hear" question; Lead Source comes from UTM / click id / referrer, else Direct */
   const heardFrom=detectSource(attribution);
-  const payload={ fullName:$('#name').value.trim(), phone:phoneFull(), email:$('#email').value.trim(), company:$('#company').value.trim(), heardFrom,
+  const payload={ fullName:$('#name').value.trim(), phone:phoneFull(), email:$('#email').value.trim(), company:$('#company').value.trim(), title:$('#title').value.trim(), heardFrom,
     package:pkg, workshop:{ref,format:pkg,track,net_gel:net,attendees:qty,total_gel:total}, lang:LANG, selected_solutions:sel.join(' | '), event_id, hero_variant:'workshop-v1', attribution };
-  console.info('>>> lead submit', { pkg, lang:LANG, eid:event_id });
+  console.info('>>> lead submit', { pkg, qty, title:payload.title, lang:LANG, eid:event_id });
   try{
     const res=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const out=await res.json().catch(()=>({}));

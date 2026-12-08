@@ -49,7 +49,7 @@
 
 const ZOHO_API_VERSION = "v6";
 const META_GRAPH_VERSION = "v21.0";
-const LEAD_JS_VERSION = "v68-2026-11-24";
+const LEAD_JS_VERSION = "v69-2026-12-08";
 const MAX_FIELD_RETRIES = 3;
 
 // landing -> Zoho Leads.Service (multi-select picklist values, confirmed 2026-10-29)
@@ -118,7 +118,7 @@ export async function onRequestPost(context) {
   const mobile = normalizeMobile(body.phone);
   console.log(">>> lead received", JSON.stringify({
     lead_js: LEAD_JS_VERSION, landing, service, version: attr.landing_version, utm,
-    heardFrom: body.heardFrom, leadSource, fbclid: !!attr.fbclid, eid: body.event_id,
+    heardFrom: body.heardFrom, leadSource, title: body.title || "", fbclid: !!attr.fbclid, eid: body.event_id,
     geo: `${server.country}/${server.city}`,
   }));
 
@@ -145,6 +145,7 @@ export async function onRequestPost(context) {
     Email: body.email,
     Mobile: mobile,
     Company: body.company,
+    Designation: clip(body.title, 100),       // Zoho label "Title" - job position (workshop form, 2026-12-08)
     Lead_Source: leadSource,                  // the "where did you hear about us" answer, Zoho spelling
     Service: [service],                       // multi-select picklist -> array
     City: clip(server.city, 100),
