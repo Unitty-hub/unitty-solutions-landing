@@ -1086,7 +1086,7 @@ try{ localStorage.removeItem('unitty-lang'); }catch(e){}
 const q=new URLSearchParams(location.search);
 const FMT={office:{net:499,label:'ოფისში (თბილისი)'},online:{net:299,label:'ონლაინ (Google Meet)'}};
 const TRK={'Marketing & Sales':'მარკეტინგი და გაყიდვები','Operations':'საოპერაციო მიმართულება','Finance & Analytics':'ფინანსები და ანალიტიკა'};
-const f=FMT[q.get('f')]?q.get('f'):'office', p=FMT[f]; const n=Math.min(5,Math.max(1,parseInt(q.get('n'),10)||1)), tot=+(p.net*(1+0.75*(n-1))).toFixed(2); /* v13: extra attendee -25% */
+const f=FMT[q.get('f')]?q.get('f'):'office', p=FMT[f]; const n=Math.min(3,Math.max(1,parseInt(q.get('n'),10)||1)), tot=+(p.net*(1+0.75*(n-1))).toFixed(2); /* v13: extra attendee -25% */
 const ref=/^WS-\d{6}$/.test(q.get('ref')||'')?q.get('ref'):'', lid=/^\d{6,25}$/.test(q.get('lid')||'')?q.get('lid'):'';
 const name=(q.get('name')||'').slice(0,40);
 console.info('>>> ws pay view', {f, ref, lid:!!lid});
