@@ -45,7 +45,7 @@ export async function onRequestPost(context) {
   const leadBody = {
     fullName: clip(body.fullName, 200), email: clip(body.email, 200), phone: clip(body.phone, 40),
     company: clip(body.company, 200), title: clip(body.title, 100), heardFrom: clip(body.heardFrom, 40),
-    package: price.format, lang: clip(body.lang, 5) || "ka", event_id: clip(body.event_id, 100),
+    landing: "workshop", package: price.format, lang: clip(body.lang, 5) || "ka", event_id: clip(body.event_id, 100),
     hero_variant: clip(body.hero_variant, 40), attribution: body.attribution && typeof body.attribution === "object" ? body.attribution : {},
     workshop: { ref, format: price.format, track, net_gel: price.net, attendees: price.attendees, total_gel: price.total },
   };
