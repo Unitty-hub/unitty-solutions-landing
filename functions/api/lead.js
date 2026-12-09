@@ -52,7 +52,7 @@
 
 const ZOHO_API_VERSION = "v6";
 const META_GRAPH_VERSION = "v21.0";
-const LEAD_JS_VERSION = "v70-2026-12-08";
+const LEAD_JS_VERSION = "v71-2026-12-09";
 const MAX_FIELD_RETRIES = 3;
 
 // landing -> Zoho Leads.Service (multi-select picklist values, confirmed 2026-10-29)
@@ -262,6 +262,9 @@ export async function createZohoLead(env, waitUntil, body, server, opts = {}) {
 // ---------- Helpers ----------
 
 export async function refreshZohoToken(env) {
+  // v71: the card payment flow passes an already fetched (cached) access token - Zoho allows only about
+  // 10 token refreshes per 10 minutes per refresh token, and answers HTTP 400 above that.
+  if (env.__ZOHO_ACCESS_TOKEN) return env.__ZOHO_ACCESS_TOKEN;
   const url = new URL(`${env.ZOHO_ACCOUNTS_DOMAIN}/oauth/v2/token`);
   url.searchParams.set("refresh_token", env.ZOHO_REFRESH_TOKEN);
   url.searchParams.set("client_id", env.ZOHO_CLIENT_ID);
@@ -269,8 +272,8 @@ export async function refreshZohoToken(env) {
   url.searchParams.set("grant_type", "refresh_token");
 
   const res = await fetch(url.toString(), { method: "POST" });
-  if (!res.ok) throw new Error("Token refresh HTTP " + res.status);
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error("Token refresh HTTP " + res.status + " " + String(data.error || data.error_description || "").slice(0, 120));
   if (!data.access_token) throw new Error("No access_token in response: " + JSON.stringify(data));
   return data.access_token;
 }
